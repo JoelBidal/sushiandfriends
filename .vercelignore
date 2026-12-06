@@ -1,0 +1,5 @@
+# Archivos que no se publican en Vercel
+_archivo/
+CLAUDE.md
+README.md
+.editorconfig

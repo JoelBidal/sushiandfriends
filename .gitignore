@@ -1,0 +1,17 @@
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Vercel
+.vercel/
+
+# Claude (configuración personal)
+.claude/settings.local.json
+
+# Secretos
+.env
+.env.*

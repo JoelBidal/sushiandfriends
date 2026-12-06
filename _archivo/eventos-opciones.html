@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sushi & Friends — Eventos, opciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0E0D0C;
+  --cream:#F8F6DF;
+  --cream-ink:#F8F6DF;
+  --cream-2:#EEEBCF;
+  --cream-card:#FCFBEE;
+  --butter:#F6E7A9;
+  --ink:#151311;
+  --muted:#6B645A;
+  --line:rgba(21,19,17,.16);
+  --line-d:rgba(246,240,225,.2);
+  --yellow:#FFD324;
+  --red:#E3261D;
+  --blue:#0B2F78;
+  --m:70px;
+  --gap:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;border-radius:0}
+html,body{width:1440px;background:var(--cream);color:var(--ink);overflow-x:hidden}
+body{font-family:"Inter Tight",sans-serif;font-size:17px;line-height:1.45;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;position:relative}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{padding-left:var(--m);padding-right:var(--m)}
+.h{font-family:"Inter Tight",sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:-.032em;line-height:.9}
+.h .lt{font-weight:300}
+.c{text-align:center}
+.sig{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:120px;height:auto;z-index:2;opacity:.95}
+
+/* Label único para todo el sitio */
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.lbl svg{width:12px;height:12px;color:var(--red);flex:none}
+
+/* Resaltado único: se pinta el fondo de la palabra */
+.hl{background:var(--red);color:#fff;padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.hl.y{background:var(--yellow);color:var(--ink)}
+/* En títulos, la caja ocupa solo la altura de la letra para no pisar la línea de arriba */
+.h .hl{display:inline-block;line-height:.86;padding:.06em .1em 0}
+
+.btn{white-space:nowrap;flex:none;display:inline-flex;align-items:center;height:48px;padding:0 24px;font-size:15px;font-weight:500;color:var(--ink);text-decoration:none}
+.btn.y{background:var(--yellow)}
+.btn.k{background:var(--ink);color:var(--cream-ink)}
+.link{font-size:15px;font-weight:500;color:inherit;text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.arrows{display:flex;gap:16px;align-items:center}
+.arrows svg{width:22px;height:22px}
+.arrows .off{opacity:.3}
+
+/* Banner */
+.top{position:relative}
+.banner{position:relative;z-index:3;background:var(--yellow);height:45px;display:flex;align-items:center;justify-content:center;gap:28px;font-size:14px;color:var(--ink)}
+.banner b{font-weight:600}
+.banner .link{font-size:14px;border-bottom-width:1px}
+
+/* Hero */
+.hero{background:linear-gradient(var(--night),var(--night)) top/100% calc(100% - 150px) no-repeat;color:var(--cream-ink)}
+.nav{position:relative;z-index:3;height:87px;display:flex;align-items:center;justify-content:space-between}
+.nav .logo{width:168px;height:auto}
+.nav ul{display:flex;gap:34px;list-style:none;font-size:15px}
+.nav .btn{height:42px;padding:0 18px;font-size:14px}
+/* Logo y nigiri en las coordenadas exactas del diseño original (página de 1440) */
+.hero-mark{height:488px}
+.art{position:absolute;height:auto;pointer-events:none}
+.art.l1{left:499.23px;top:188px;width:441.54px;z-index:1}
+.art.l2{left:297.18px;top:420.31px;width:845.65px;z-index:1}
+.art.nigiri{left:226px;top:1.5px;width:1080px;z-index:2}
+.hero-band{margin-top:40px;color:var(--cream-ink);padding:4px 0 26px;display:flex;align-items:center;justify-content:center;font-size:36.6px;line-height:1.2;font-weight:500;letter-spacing:-.025em;white-space:nowrap}
+.hero-band .hl{margin-left:.25em}
+.strip{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);margin-top:var(--gap)}
+.strip figure{height:330px;overflow:hidden}
+
+/* Hace 10 años: transición */
+.intro{padding-top:120px;padding-bottom:110px}
+.intro-row{display:grid;grid-template-columns:auto 520px;gap:56px;justify-content:start;align-items:stretch}
+.intro-row>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+.intro .lbl{margin-top:5px}
+.intro .huge{margin-bottom:-23px}
+.intro .huge{font-size:178px;line-height:1;white-space:nowrap}
+.intro .lead{font-size:27px;line-height:1.1;letter-spacing:-.02em;font-weight:400}
+.intro .lead b{font-weight:600}
+.intro .now{font-size:27px;line-height:1.15;letter-spacing:-.02em;margin-top:18px}
+.intro .now .hl{font-weight:600}
+.intro .small{font-size:16px;color:var(--muted);margin-top:18px;max-width:440px}
+.intro .btn{margin-top:28px}
+
+/* Video */
+.video{position:relative;height:720px;color:var(--cream-ink);overflow:hidden}
+.video img{position:absolute;inset:0;object-position:50% 52%}
+.video .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,12,.75) 0%,rgba(14,13,12,.35) 35%,rgba(14,13,12,0) 60%),linear-gradient(0deg,rgba(14,13,12,.5),rgba(14,13,12,0) 45%)}
+.video .in{position:absolute;left:var(--m);bottom:80px}
+.video .h{font-size:96px;margin-top:18px}
+.video .h .y2{color:var(--yellow)}
+.video img.sig{inset:auto;left:50%;bottom:36px;width:130px;height:auto}
+.video p{font-size:19px;margin-top:20px;line-height:1.4}
+.video .btn{margin-top:28px}
+
+/* Encabezado de sección */
+.shead{display:grid;grid-template-columns:1fr 420px;gap:60px;align-items:end;padding-bottom:40px}
+.shead .h{font-size:72px;margin-top:18px}
+.shead p{font-size:17px;color:var(--muted)}
+.shead .row{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+
+/* Favoritos */
+.favs{padding-top:90px;padding-bottom:90px;overflow:hidden}
+.belt{display:flex;gap:20px;padding-left:var(--m)}
+.card{flex:none;width:310px}
+.card .ph{position:relative;height:410px;overflow:hidden}
+
+.card .ph::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(0deg,rgba(14,13,12,.7),rgba(14,13,12,0))}
+.card .name{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;color:var(--cream-ink);font-size:34px}
+.card.more .name{color:var(--cream-ink);font-size:34px;margin:0}
+.card.more .ph{background:var(--ink);display:flex;align-items:flex-end;padding:20px}
+.card.more .ph::after{display:none}
+.card.more .name{position:static}
+.card .tg{position:absolute;left:16px;top:16px;z-index:1;background:var(--yellow);font-size:12px;font-weight:600;padding:6px 10px}
+.card p{min-height:50px;font-size:17px;color:var(--muted);margin-top:14px;max-width:340px}
+
+/* Novedades: afiches que sube la marca */
+.posters{padding-bottom:110px}
+.posters .shead{display:block;text-align:center;padding-bottom:44px}
+.posters .shead p{max-width:520px;margin:16px auto 0}
+.pgrid{display:grid;grid-template-columns:repeat(3,380px);gap:var(--gap);justify-content:center}
+.pgrid figure{aspect-ratio:3/4;overflow:hidden}
+.posters .foot{text-align:center;margin-top:30px}
+
+/* Eventos */
+.ev-head{padding-top:70px}
+.ev-head .shead{padding-bottom:64px}
+.ev-head .shead>div:last-child{padding-bottom:5px}
+.ev-head .shead .btn{margin-top:27px}
+.ft{background:var(--night);color:var(--cream-ink);display:grid;grid-template-columns:1fr 1fr;height:700px}
+.ft .txt{padding:64px var(--m) 64px;display:flex;flex-direction:column;justify-content:space-between}
+
+.btn.r{background:var(--red);color:#fff}
+.btn.b{background:var(--blue);color:#fff}
+.hl.b{background:var(--blue);color:#fff}
+
+.ft .h{font-size:66px;margin-top:22px}
+.ft .h .r2{color:var(--red)}
+.ft .pics figure{position:relative}
+.ft p{font-size:17px;max-width:440px;margin-top:24px;color:rgba(246,240,225,.78)}
+.ft .list{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.ft .list span{border:1.5px solid rgba(246,240,225,.6);border-radius:99px;padding:6px 14px;font-size:13px;font-weight:500}
+.ft .pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:var(--gap) var(--gap) var(--gap) 0}
+.ft .pics figure{overflow:hidden}
+.cat{display:grid;grid-template-columns:1fr 1fr;height:700px;background:var(--cream-2)}
+.cat .pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:var(--gap) 0 var(--gap) var(--gap)}
+.cat .pics figure{overflow:hidden}
+.cat .txt{padding:64px var(--m);display:flex;flex-direction:column;justify-content:space-between}
+.cat .h{font-size:62px;margin-top:22px;white-space:nowrap}
+.cat .h .b2{color:var(--blue)}
+.cat .lbl svg{color:var(--blue)}
+.cat p{font-size:17px;color:var(--muted);max-width:460px;margin-top:22px}
+.cat .opts{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.cat .opts div{display:flex;align-items:center;gap:16px;font-size:19px;font-weight:500;letter-spacing:-.02em}
+.cat .opts b{flex:none;min-width:18px;color:var(--blue);font-weight:700}
+.cat .btn{align-self:flex-start}
+
+/* Sucursales */
+.suc{padding-top:90px;padding-bottom:90px}
+.locs{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.loc{position:relative;height:470px;overflow:hidden;color:var(--cream-ink)}
+.loc img{position:absolute;inset:0}
+.loc .ov{position:absolute;inset:0;background:linear-gradient(0deg,rgba(14,13,12,.85) 0%,rgba(14,13,12,.35) 55%,rgba(14,13,12,.12) 100%)}
+.loc.is-hover .ov{background:rgba(14,13,12,.74)}
+.loc .in{position:absolute;left:28px;right:28px;bottom:28px}
+.loc h3{font-size:46px}
+.loc .addr{font-size:15px;margin-top:10px;color:rgba(246,240,225,.8)}
+.loc .more{margin-top:20px;border-top:1px solid var(--line-d);display:none}
+.loc.is-hover .more{display:block}
+.loc .more div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line-d);font-size:14px}
+.loc .more span:first-child{color:rgba(246,240,225,.65)}
+.loc .acts{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.loc .btn{height:44px;font-size:14px}
+.loc .acts .link{display:none}
+.loc.is-hover .acts .link{display:inline-block}
+.hover-note{display:none;position:absolute;top:20px;right:20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-d);padding:6px 10px;color:rgba(246,240,225,.8)}
+
+/* Reseñas: sección compacta al final */
+.revs{padding-top:20px;padding-bottom:110px}
+.revs .shead,.suc .shead{display:block;text-align:center}
+.revs .shead .link{display:inline-block;margin-top:18px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
+.rev{background:var(--cream-card);padding:30px 30px 26px;display:flex;flex-direction:column;justify-content:space-between;min-height:270px}
+.rev .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:rgba(21,19,17,.6)}
+.stars{display:flex;gap:3px}
+.stars svg{width:15px;height:15px;color:#F5C400}
+.rev q{display:block;font-size:22px;font-weight:500;line-height:1.25;letter-spacing:-.018em;margin:22px 0 28px;quotes:"«" "»"}
+.rev .by{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(21,19,17,.2);padding-top:16px;font-size:14px}
+.rev .by .link{font-size:14px;border-bottom-width:1px}
+
+/* Marcas amigas */
+.friends{display:flex;align-items:stretch;height:104px;overflow:hidden;white-space:nowrap;color:var(--cream-ink)}
+.friends .lb{background:var(--blue);padding:0 56px 0 var(--m);display:flex;align-items:center;flex:none;font-size:30px;font-weight:500;letter-spacing:-.02em}
+.friends .mq{background:var(--red);flex:1;display:flex;gap:40px;align-items:center;padding-left:44px;font-size:46px;font-weight:500;letter-spacing:-.025em}
+.friends .mq svg{width:22px;height:22px;color:var(--cream-ink);flex:none}
+
+/* Footer */
+footer{background:var(--night);color:var(--cream-ink);padding:100px 0 60px}
+.fgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:40px}
+.fgrid h4{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--yellow);margin-bottom:22px}
+.fgrid li{list-style:none;font-size:15px;margin-bottom:12px}
+.fgrid li small{display:block;white-space:nowrap;font-size:13px;color:rgba(246,240,225,.55);margin-top:2px}
+.fgrid .claim{width:380px;max-width:none !important;font-size:26px;font-weight:500;line-height:1.15;letter-spacing:-.02em;max-width:330px}
+.fgrid .box{display:inline-flex;align-items:center;gap:10px;margin-top:28px;border:1.5px solid var(--cream-ink);padding:9px 14px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.fgrid .box b{font-weight:700}
+.fgrid .box i{font-style:normal;font-weight:300}
+.fgrid .box svg{width:14px;height:14px;color:var(--yellow)}
+.flogo{margin-top:110px;width:100%;height:auto}
+.fbot{display:flex;justify-content:space-between;margin-top:32px;padding-top:20px;border-top:1px solid var(--line-d);font-size:13px;color:rgba(246,240,225,.55)}
+
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* ===== v24 ===== */
+/* Etiqueta: la píldora de la bolsa, con el asterisco derecho que sobresale */
+.lbl{position:relative;display:inline-flex;align-items:center;border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700;letter-spacing:0;text-transform:uppercase;line-height:1.2}
+.lbl svg{position:absolute;right:-13px;top:-12px;width:22px;height:22px;color:var(--ink)}
+.video .lbl svg,.ft .lbl svg,.cat .lbl svg{color:var(--cream-ink)}
+.video .lbl{font-size:15px;padding:8px 16px}.video .lbl svg{width:26px;height:26px;top:-14px;right:-15px}
+/* Banda del héroe sin caja */
+.hero-band{white-space:nowrap}
+.intro .lbl{align-self:flex-start}
+.intro-row>div:last-child{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+/* Menú */
+.card.more .ph{align-items:flex-end}
+/* Foodtruck y catering con foto de fondo */
+.ft,.cat{position:relative;display:block;overflow:hidden;color:var(--cream-ink);background:var(--night)}
+.ft .bg,.cat .bg{position:absolute;inset:0}
+.ft .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,13,12,.9) 0%,rgba(14,13,12,.68) 42%,rgba(14,13,12,.1) 72%)}
+.cat .shade{position:absolute;inset:0;background:linear-gradient(270deg,rgba(14,13,12,.9) 0%,rgba(14,13,12,.7) 42%,rgba(14,13,12,.1) 72%)}
+.ft .txt,.cat .txt{position:relative;width:50%;height:100%}
+.cat .txt{margin-left:50%}
+.cat p,.cat .opts div{color:var(--cream-ink)}.cat p{color:rgba(248,246,223,.8)}
+.cat .opts b{color:var(--cream-ink)}
+.ft p{color:rgba(248,246,223,.8)}
+.ft .list{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:20px;font-weight:500;color:var(--cream-ink)}
+.ft .list svg{width:10px;height:10px;color:var(--red)}
+.cat{border-top:2px solid var(--cream)}
+/* Sucursales */
+.suc .shead p{margin-top:16px}
+/* Reseñas */
+.revnav{justify-content:center;margin-top:28px}
+/* Ajuste óptico: la letra arranca en el borde de la píldora */
+.video .h .lt:nth-of-type(1),.ev-head .h .lt:nth-of-type(1){margin-left:-.05em}
+.video .h .lt:nth-of-type(2){margin-left:-.02em}
+.ft .h{margin-left:-.04em}.cat .h{margin-left:-.035em}.favs .shead .h{margin-left:-.02em}.intro .huge{margin-left:-.04em}
+
+/* ===== v25 ===== */
+.btn.o{border:1.5px solid currentColor;color:inherit}
+.two{display:flex;flex-wrap:wrap;gap:12px}
+button{font:inherit;letter-spacing:inherit;border:0;background:none;color:inherit;cursor:pointer;text-align:left}
+button.btn{font-size:15px;font-weight:500}.nav button.btn{font-size:14px}
+button.btn.y{background:var(--yellow);color:var(--ink)}
+button.link{font-size:15px;font-weight:500;border-bottom:1.5px solid currentColor;padding-bottom:2px}
+.card .buy{margin-top:12px}
+.card.more button.ph{width:100%;background:var(--ink)}
+.nav{position:relative}.mysuc{position:absolute;right:150px;top:50%;transform:translateY(-50%);font-size:14px;color:rgba(248,246,223,.8)}.mysuc b{font-weight:600;color:var(--cream-ink)}.mysuc .link{font-size:14px;margin-left:6px}
+.open{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;margin-bottom:12px;color:var(--cream-ink)}
+.open::before{content:"";width:8px;height:8px;border-radius:50%;background:#9A958A}
+.open.on::before{background:#3FBF6A}
+/* Modal: elegir sucursal */
+dialog{margin:auto;width:960px;max-width:calc(100vw - 40px);max-height:calc(100vh - 40px);overflow:auto;border:0;background:var(--cream);color:var(--ink);padding:48px 52px 28px}
+dialog::backdrop{background:rgba(14,13,12,.72)}
+dialog .x{position:absolute;right:24px;top:24px;width:44px;height:44px;display:grid;place-items:center}
+dialog .x svg{width:24px;height:24px}
+dialog .lbl svg{color:var(--red)}
+dialog .h{font-size:56px;margin-top:20px;line-height:1.04}
+dialog[data-mode="menu"] .br .btn{background:var(--ink);color:var(--cream-ink)}
+.brs{margin-top:30px}
+.br{display:grid;grid-template-columns:1fr auto auto;gap:36px;align-items:center;padding:22px 0;border-top:1px solid var(--line)}
+.br h3{font-size:28px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
+.br h3 small{font-size:12px;font-weight:600;margin-left:10px;border:1.5px solid currentColor;border-radius:99px;padding:3px 9px;vertical-align:middle;letter-spacing:0}
+.br p{font-size:15px;color:var(--muted);margin-top:4px}
+.br .open{color:var(--ink);margin:8px 0 0}
+.br dl{display:grid;grid-template-columns:auto auto;gap:3px 14px;font-size:14px}
+.br dt{color:var(--muted)}
+.br .btn{min-width:132px;justify-content:center}
+.br.na{opacity:.45}.br.na .btn{pointer-events:none;background:transparent!important;color:var(--ink)!important;border:1.5px solid currentColor}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+.tag{background:#fff;color:#151311;padding:22px 70px 14px;font-size:15px}.tag b{font-weight:600}
+/* B: dos fotos, foodtruck en negro cálido, catering en beige */
+.b2.ft{display:grid;grid-template-columns:1fr 1fr;background:#1C1A17}
+.b2.cat{display:grid;grid-template-columns:1fr 1fr;background:var(--cream-2);color:var(--ink);border-top:0}
+.b2 .txt{width:auto;margin:0}
+.b2 .pics{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);padding:var(--gap)}
+.b2.ft .pics{padding-left:0}.b2.cat .pics{padding-right:0}
+.b2 figure{overflow:hidden}.b2 figure img{width:100%;height:100%;object-fit:cover}
+.b2.cat p,.b2.cat .opts div,.b2.cat .opts b{color:var(--ink)}.b2.cat p{color:var(--muted)}.b2.cat .opts b{color:var(--blue)}
+.b2.cat .lbl svg{color:var(--blue)}
+/* C: foto de fondo y una segunda foto chica */
+.c3 .ins{position:absolute;bottom:56px;width:250px;height:330px;overflow:hidden;border:8px solid var(--cream)}
+.ft.c3 .ins{right:70px}.cat.c3 .ins{left:70px}
+.c3 .ins img{width:100%;height:100%;object-fit:cover}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="39" y="2" width="22" height="96" rx="5"/><rect x="39" y="2" width="22" height="96" rx="5" transform="rotate(60 50 50)"/><rect x="39" y="2" width="22" height="96" rx="5" transform="rotate(120 50 50)"/></g></symbol>
+    <symbol id="astb" viewBox="0 0 100 100"><g fill="currentColor"><rect x="38" y="2" width="24" height="50" transform="rotate(0 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(72 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(144 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(216 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(288 50 50)"/></g></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></symbol>
+    <symbol id="arr-r" viewBox="0 0 32 32"><path d="M4 16h23M18 7l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="arr-l" viewBox="0 0 32 32"><path d="M28 16H5M14 7l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  </defs>
+</svg><div class="tag"><b>Opción A.</b> Foto de fondo, como en la v25</div><section class="ft">
+  <img class="bg" src="../img/p19.jpg" alt="" style="object-position:50% 12%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+      <span class="lbl">Foodtruck<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h3 class="h"><span class="lt">El primer</span><br>foodtruck<br><span class="lt">de sushi</span><br>de Argentina.</h3>
+      <p>Sushi recién hecho, servido en la calle. Fuimos los primeros en animarnos y seguimos yendo donde haya plan.</p>
+      <p class="list">Eventos<svg aria-hidden="true"><use href="#astb"/></svg>Partidos<svg aria-hidden="true"><use href="#astb"/></svg>Festivales<svg aria-hidden="true"><use href="#astb"/></svg>Ferias</p>
+    </div>
+    <div class="two"><a class="btn r" href="#">Cotizar foodtruck</a><a class="btn o" href="#">Conocer el foodtruck</a></div>
+  </div>
+</section><section class="cat">
+  <img class="bg" src="../img/p23.jpg" alt="" style="object-position:50% 55%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+    <span class="lbl">Catering<svg aria-hidden="true"><use href="#astb"/></svg></span>
+    <h3 class="h"><span class="lt">Tu sushi favorito,</span><br>en tu evento.</h3>
+    <p>Si tu evento no tiene lugar para el foodtruck, lo llevamos igual. Vos elegís el formato, nosotros lo resolvemos.</p>
+    <div class="opts">
+      <div><b>1</b>Barcos y tablas para tu mesa</div>
+      <div><b>2</b>Sushiman en vivo, frente a tus invitados</div>
+      <div><b>3</b>Menú armado a tu medida</div>
+    </div>
+    </div>
+    <div class="two"><a class="btn b" href="#">Cotizar catering</a><a class="btn o" href="#">Conocer opciones</a></div>
+  </div>
+</section><div class="tag"><b>Opción B.</b> Dos fotos como antes: foodtruck en un negro más cálido, catering en beige</div><section class="ft b2">
+  <div class="txt">
+    <div>
+      <span class="lbl">Foodtruck<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h3 class="h"><span class="lt">El primer</span><br>foodtruck<br><span class="lt">de sushi</span><br>de Argentina.</h3>
+      <p>Sushi recién hecho, servido en la calle. Fuimos los primeros en animarnos y seguimos yendo donde haya plan.</p>
+      <p class="list">Eventos<svg aria-hidden="true"><use href="#astb"/></svg>Partidos<svg aria-hidden="true"><use href="#astb"/></svg>Festivales<svg aria-hidden="true"><use href="#astb"/></svg>Ferias</p>
+    </div>
+    <div class="two"><a class="btn r" href="#">Cotizar foodtruck</a><a class="btn o" href="#">Conocer el foodtruck</a></div>
+  </div>
+  <div class="pics"><figure><img src="../img/p19.jpg" style="object-position:50% 10%"></figure><figure><img src="../img/p20.jpg" style="object-position:50% 70%"></figure></div>
+</section><section class="cat b2">
+  <div class="pics"><figure><img src="../img/p23.jpg" style="object-position:50% 50%"></figure><figure><img src="../img/p22.jpg" style="object-position:40% 50%"></figure></div>
+  <div class="txt">
+    <div>
+    <span class="lbl">Catering<svg aria-hidden="true"><use href="#astb"/></svg></span>
+    <h3 class="h"><span class="lt">Tu sushi favorito,</span><br>en tu evento.</h3>
+    <p>Si tu evento no tiene lugar para el foodtruck, lo llevamos igual. Vos elegís el formato, nosotros lo resolvemos.</p>
+    <div class="opts">
+      <div><b>1</b>Barcos y tablas para tu mesa</div>
+      <div><b>2</b>Sushiman en vivo, frente a tus invitados</div>
+      <div><b>3</b>Menú armado a tu medida</div>
+    </div>
+    </div>
+    <div class="two"><a class="btn b" href="#">Cotizar catering</a><a class="btn o" href="#">Conocer opciones</a></div>
+  </div>
+</section><div class="tag"><b>Opción C.</b> Foto de fondo y una segunda foto chica encima</div><section class="ft c3">
+  <img class="bg" src="../img/p19.jpg" alt="" style="object-position:50% 12%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+      <span class="lbl">Foodtruck<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h3 class="h"><span class="lt">El primer</span><br>foodtruck<br><span class="lt">de sushi</span><br>de Argentina.</h3>
+      <p>Sushi recién hecho, servido en la calle. Fuimos los primeros en animarnos y seguimos yendo donde haya plan.</p>
+      <p class="list">Eventos<svg aria-hidden="true"><use href="#astb"/></svg>Partidos<svg aria-hidden="true"><use href="#astb"/></svg>Festivales<svg aria-hidden="true"><use href="#astb"/></svg>Ferias</p>
+    </div>
+    <div class="two"><a class="btn r" href="#">Cotizar foodtruck</a><a class="btn o" href="#">Conocer el foodtruck</a></div>
+  </div>
+  <figure class="ins"><img src="../img/p20.jpg" style="object-position:50% 70%"></figure>
+</section><section class="cat c3">
+  <img class="bg" src="../img/p23.jpg" alt="" style="object-position:50% 55%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+    <span class="lbl">Catering<svg aria-hidden="true"><use href="#astb"/></svg></span>
+    <h3 class="h"><span class="lt">Tu sushi favorito,</span><br>en tu evento.</h3>
+    <p>Si tu evento no tiene lugar para el foodtruck, lo llevamos igual. Vos elegís el formato, nosotros lo resolvemos.</p>
+    <div class="opts">
+      <div><b>1</b>Barcos y tablas para tu mesa</div>
+      <div><b>2</b>Sushiman en vivo, frente a tus invitados</div>
+      <div><b>3</b>Menú armado a tu medida</div>
+    </div>
+    </div>
+    <div class="two"><a class="btn b" href="#">Cotizar catering</a><a class="btn o" href="#">Conocer opciones</a></div>
+  </div>
+  <figure class="ins"><img src="../img/p22.jpg" style="object-position:40% 50%"></figure>
+</section>
+</body>
+</html>

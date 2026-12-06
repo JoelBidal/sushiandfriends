@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sushi & Friends</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/global.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="ast" viewBox="0 0 100 100"><g fill="currentColor"><rect x="39" y="2" width="22" height="96" rx="5"/><rect x="39" y="2" width="22" height="96" rx="5" transform="rotate(60 50 50)"/><rect x="39" y="2" width="22" height="96" rx="5" transform="rotate(120 50 50)"/></g></symbol>
+    <symbol id="astb" viewBox="0 0 100 100"><g fill="currentColor"><rect x="38" y="2" width="24" height="50" transform="rotate(0 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(72 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(144 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(216 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(288 50 50)"/></g></symbol>
+    <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></symbol>
+    <symbol id="arr-r" viewBox="0 0 32 32"><path d="M4 16h23M18 7l9 9-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="arr-l" viewBox="0 0 32 32"><path d="M28 16H5M14 7l-9 9 9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<div class="top">
+<img class="art l1" src="img/logo-sushi.png" alt="">
+<img class="art l2" src="img/logo-friends.png" alt="Sushi & Friends">
+<img class="art nigiri" src="img/nigiri-hero.png" alt="">
+<div class="banner">
+  <span><b>Todos los miércoles 25% OFF en Woks</b> y <b>los jueves 15% OFF en Tablas de sushi</b></span>
+  <button class="link" data-modal="pedir">Aprovechá la promo</button>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="nav-logo" href="index.html"><img class="logo" src="img/logo.png" alt="Sushi & Friends"></a>
+      <ul><li><a href="index.html#quienes-somos">Quiénes somos</a></li><li><a href="index.html#menu">Nuestro menú</a></li><li><a href="index.html#sucursales">Sucursales</a></li><li><a href="index.html#eventos">Eventos</a></li><li><a href="contacto.html">Contacto</a></li></ul>
+      <span class="mysuc" hidden>Pedís en <b data-mysuc></b> <button class="link" data-modal="pedir" data-cambiar>Cambiar</button></span>
+      <button class="btn y" data-modal="pedir">Hacer pedido</button>
+    </nav>
+    <div class="hero-mark"></div>
+    <div class="hero-band">Rompimos el molde del sushi tradicional para hacerlo un plan cotidiano, <span class="hl">entre friends</span></div>
+    <div class="strip">
+      <figure><img src="img/h10.jpg" style="object-position:50% 45%"></figure>
+      <figure><img src="img/h11.jpg" style="object-position:40% 40%"></figure>
+      <figure><img src="img/h9.jpg" style="object-position:40% 62%"></figure>
+      <figure><img src="img/h8.jpg" style="object-position:50% 40%"></figure>
+      <figure><img src="img/h13.jpg" style="object-position:50% 50%"></figure>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- Hace 10 años: transición -->
+<section class="intro wrap" id="quienes-somos">
+  <div class="intro-row">
+    <div>
+      <span class="lbl">Quiénes somos<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h huge"><span class="lt">Hace</span><br>10 años</h2>
+    </div>
+    <div>
+      <p class="lead">abrimos nuestro primer local en Moreno, como un proyecto entre amigos con una idea simple: <b>que el sushi sea parte de cualquier plan, no solo de ocasiones especiales.</b></p>
+      <p class="now">Hoy tenemos <span class="hl">3 sucursales</span> y <span class="hl">2 foodtrucks</span>.</p>
+      <p class="small">Nacimos en Zona Oeste, crecimos y hoy llevamos nuestra propuesta a todos lados.</p>
+      <a class="btn k" href="quienes-somos.html">Cómo empezó todo</a>
+    </div>
+  </div>
+</section>
+
+<!-- Delivery: video -->
+<section class="video">
+  <img src="img/p08.jpg">
+  <div class="shade"></div>
+  <div class="in">
+    <span class="lbl">Delivery y take away<svg aria-hidden="true"><use href="#astb"/></svg></span>
+    <h2 class="h"><span class="lt">De nuestra</span><br><span class="lt">cocina,</span><br>a tu casa.</h2>
+    <p>El plan lo armás vos.<br>El sushi lo llevamos nosotros.</p>
+    <button class="btn y" data-modal="pedir">Pedí ahora</button>
+  </div>
+</section>
+
+<!-- Favoritos -->
+<section class="favs" id="menu">
+  <div class="wrap shead">
+    <div>
+      <span class="lbl">Nuestro menú<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h"><span class="lt">Tu próximo</span><br>favorito</h2>
+    </div>
+    <div>
+      <p>Desde las tablas de sushi clásicas hasta nuestras creaciones más originales, woks, baos y nuestro inconfundible Pancho Sushi. Sabores de inspiración asiática, siempre a nuestra manera.</p>
+      <div class="row"><button class="link" data-modal="menu">Ver el menú completo</button><div class="arrows"><svg class="off"><use href="#arr-l"/></svg><svg><use href="#arr-r"/></svg></div></div>
+    </div>
+  </div>
+  <div class="belt">
+    <div class="card"><div class="ph"><img src="img/p04.jpg" style="object-position:40% 50%"><span class="tg">El más pedido</span><h3 class="h name">Hot Friends</h3></div>
+      <p>Salmón fresco, langostino y phila rebozado.</p><button class="link buy" data-modal="pedir" data-producto="hot-friends">Pedir</button></div>
+    <div class="card"><div class="ph"><img src="img/p03.jpg" style="object-position:50% 45%"><h3 class="h name">Pancho de salmón</h3></div>
+      <p>Arroz rebozado y frito, tartar de salmón, guacamole y batata.</p><button class="link buy" data-modal="pedir" data-producto="pancho-salmon">Pedir</button></div>
+    <div class="card"><div class="ph"><img src="img/p17.jpg" style="object-position:50% 72%"><h3 class="h name">16 Salmón</h3></div>
+      <p>4 Phila, 4 Mexican, 4 Tamago, 2 Tartar y 2 Wine.</p><button class="link buy" data-modal="pedir" data-producto="16-salmon">Pedir</button></div>
+    <div class="card"><div class="ph"><img src="img/p18.jpg" style="object-position:50% 55%"><h3 class="h name">Ebi Furai</h3></div>
+      <p>Langostinos rebozados en panko con salsa sweet chili.</p><button class="link buy" data-modal="pedir" data-producto="ebi-furai">Pedir</button></div>
+    <div class="card more"><button class="ph" data-modal="menu"><span class="h name">Ver el menú<br>completo</span></button></div>
+  </div>
+</section>
+
+<!-- Eventos -->
+<section class="ev-head wrap" id="eventos">
+  <div class="shead">
+    <div>
+      <span class="lbl">Eventos<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h"><span class="lt">Llevamos el sushi</span><br><span class="lt">a tu</span> evento</h2>
+    </div>
+    <div>
+      <p>Cumpleaños, casamientos, eventos de empresa. Para 10 amigos o para 500 que van a terminar siendo friends.</p>
+      <a class="btn k" href="eventos.html">Contactanos</a>
+    </div>
+  </div>
+</section>
+
+<section class="ft">
+  <img class="bg" src="img/p19.jpg" alt="" style="object-position:50% 12%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+      <span class="lbl">Foodtruck<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h3 class="h"><span class="lt">El primer</span><br>foodtruck<br><span class="lt">de sushi</span><br>de Argentina.</h3>
+      <p>Sushi recién hecho, servido en la calle. Fuimos los primeros en animarnos y seguimos yendo donde haya plan.</p>
+      <p class="list">Eventos<svg aria-hidden="true"><use href="#astb"/></svg>Partidos<svg aria-hidden="true"><use href="#astb"/></svg>Festivales<svg aria-hidden="true"><use href="#astb"/></svg>Ferias</p>
+    </div>
+    <div class="two"><a class="btn r" href="solicitar/foodtruck.html">Cotizar foodtruck</a><a class="btn o" href="eventos.html#foodtruck">Conocer el foodtruck</a></div>
+  </div>
+</section>
+
+<section class="cat">
+  <img class="bg" src="img/p23.jpg" alt="" style="object-position:50% 55%"><div class="shade"></div>
+  <div class="txt">
+    <div>
+    <span class="lbl">Catering<svg aria-hidden="true"><use href="#astb"/></svg></span>
+    <h3 class="h"><span class="lt">Tu sushi favorito,</span><br>en tu evento.</h3>
+    <p>Si tu evento no tiene lugar para el foodtruck, lo llevamos igual. Vos elegís el formato, nosotros lo resolvemos.</p>
+    <div class="opts">
+      <div><b>1</b>Barcos y tablas para tu mesa</div>
+      <div><b>2</b>Sushiman en vivo, frente a tus invitados</div>
+      <div><b>3</b>Menú armado a tu medida</div>
+    </div>
+    </div>
+    <div class="two"><a class="btn b" href="eventos.html#catering">Cotizar catering</a><a class="btn o" href="eventos.html#catering">Conocer opciones</a></div>
+  </div>
+</section>
+
+<!-- Sucursales -->
+<section class="suc wrap" id="sucursales">
+  <div class="shead">
+    <div>
+      <span class="lbl">Sucursales<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h"><span class="lt">Encontrá tu</span> Sushi &amp; Friends</h2>
+      <p>Retirá tu pedido o comé en nuestra barra.</p>
+    </div>
+  </div>
+  <div class="locs">
+    <div class="loc"><img src="img/p11.jpg" style="object-position:50% 50%"><div class="ov"></div>
+      <div class="in"><p class="open" data-open></p><h3 class="h">Francisco Álvarez</h3><p class="addr">Eduardo Wilde 1304</p>
+        <div class="more"><div><span>Mediodía</span><span>Mié a Vie, 11:30 a 14:30</span></div><div><span>Noche</span><span>Lun a Dom, 18:00 a 23:00</span></div></div>
+        <div class="acts"><a class="btn y" href="#" data-pedir-local="fa">Hacer pedido</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Eduardo+Wilde+1304,+Francisco+%C3%81lvarez" target="_blank" rel="noopener">Cómo llegar</a></div></div></div>
+    <div class="loc is-hover"><img src="img/p05.jpg" style="object-position:50% 35%"><div class="ov"></div>
+            <div class="in"><p class="open" data-open></p><h3 class="h">Ituzaingó</h3><p class="addr">Coronel Pablo Zufriategui 1031</p>
+        <div class="more"><div><span>Mediodía</span><span>Mié a Vie, 11:30 a 14:30</span></div><div><span>Noche</span><span>Lun a Dom, 18:00 a 23:00</span></div></div>
+        <div class="acts"><a class="btn y" href="#" data-pedir-local="itu">Hacer pedido</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Coronel+Pablo+Zufriategui+1031,+Ituzaing%C3%B3" target="_blank" rel="noopener">Cómo llegar</a></div></div></div>
+    <div class="loc"><img src="img/p10.jpg" style="object-position:50% 40%"><div class="ov"></div>
+      <div class="in"><p class="open" data-open></p><h3 class="h">Gorriti</h3><p class="addr">Gorriti 1201, Francisco Álvarez</p>
+        <div class="more"><div><span>Mediodía</span><span>Mié a Vie, 11:30 a 14:30</span></div><div><span>Noche</span><span>Lun a Dom, 18:00 a 23:00</span></div></div>
+        <div class="acts"><a class="btn y" href="#" data-pedir-local="gor">Hacer pedido</a><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Gorriti+1201,+Francisco+%C3%81lvarez" target="_blank" rel="noopener">Cómo llegar</a></div></div></div>
+  </div>
+</section>
+
+<!-- Reseñas -->
+<section class="revs wrap" id="resenas">
+  <div class="shead">
+    <div>
+      <span class="lbl">Reseñas<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h"><span class="lt">Qué dicen</span> nuestros friends</h2>
+    </div>
+    <a class="link" style="margin-bottom:10px">Ver todas en Google</a>
+  </div>
+  <div class="rgrid">
+    <div class="rev"><div><div class="top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span>Hace 2 meses</span></div>
+      <q>Muy rico, todo fresco, buena presentación y muy amable la recepcionista. Lo recomiendo.</q></div>
+      <div class="by"><span>El que ya es casi de la familia</span></div></div>
+    <div class="rev"><div><div class="top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span>Hace 4 meses</span></div>
+      <q>Vamos seguido. Los platos siempre súper frescos y bien presentados. La atención, inmejorable.</q></div>
+      <div class="by"><span>Cliente de la primera camada</span></div></div>
+    <div class="rev"><div><div class="top"><span class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></span><span>Hace 4 meses</span></div>
+      <q>Fui a comer sushi con mi familia. ¡Riquísimo! Y te dan bastante salsa de soja y wasabi.</q></div>
+      <div class="by"><span>Friend desde el primer nigiri</span></div></div>
+  </div>
+  <div class="arrows revnav"><svg class="off"><use href="#arr-l"/></svg><svg><use href="#arr-r"/></svg></div>
+</section>
+
+<!-- Marcas amigas -->
+<section class="friends">
+  <div class="lb">Marcas amigas</div>
+  <div class="mq">
+    <span>Los Pastos Club de Tardes</span><svg><use href="#ast"/></svg>
+    <span>Club Deportivo Los Amigos</span><svg><use href="#ast"/></svg>
+    <span>Los Pastos Club de Tardes</span><svg><use href="#ast"/></svg>
+    <span>Club Deportivo Los Amigos</span>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div><p class="claim">Rompimos el molde del sushi para hacerlo un plan de todos los días.</p></div>
+      <div></div>
+      <div><h4>Sucursales</h4><ul>
+        <li><a href="index.html#sucursales">Francisco Álvarez<small>Eduardo Wilde 1304</small></a></li>
+        <li><a href="index.html#sucursales">Ituzaingó<small>Cnel. Pablo Zufriategui 1031</small></a></li>
+        <li><a href="index.html#sucursales">Gorriti<small>Gorriti 1201</small></a></li></ul></div>
+      <div><h4>Sobre nosotros</h4><ul><li><a href="index.html#quienes-somos">Quiénes somos</a></li><li><a href="index.html#menu">Nuestro menú</a></li><li><a href="index.html#resenas">Reseñas</a></li><li><a href="contacto.html">Trabajá con nosotros</a></li></ul></div>
+      <div><h4>Recursos</h4><ul><li><a href="index.html#eventos">Eventos</a></li><li><a href="eventos.html#foodtruck">Foodtruck</a></li><li><a href="contacto.html">Alianzas</a></li></ul></div>
+      <div><h4>Contacto</h4><ul><li><a href="mailto:hola@sushifriends.com.ar">hola@sushifriends.com.ar</a></li><li>Tel. +123 456 789 0</li><li>Escribinos por WhatsApp</li><li><a href="https://www.instagram.com/sushifriends.ok/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <img class="flogo" src="img/logo.png" alt="">
+    <div class="fbot"><span>© Sushi & Friends 2026. Todos los derechos reservados.</span><span>Tu sushi favorito</span></div>
+  </div>
+</footer>
+
+<div class="grain"></div>
+<!-- ===== Modal de sucursales (lógica en js/sucursales.js) ===== -->
+<dialog id="sucModal" aria-labelledby="sucTitle">
+  <button class="x" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></button>
+  <span class="lbl"><span data-lbl></span><svg aria-hidden="true"><use href="#astb"/></svg></span>
+  <h2 class="h" id="sucTitle"></h2>
+  <div class="brs">
+    <div class="br" data-suc="fa"><div><h3>Francisco Álvarez</h3><p>Eduardo Wilde 1304</p><p class="open" data-open></p></div><dl><dt>Mediodía</dt><dd>Mié a Vie, 11:30 a 14:30</dd><dt>Noche</dt><dd>Lun a Dom, 18:00 a 23:00</dd></dl><a class="btn y" href="#"><span data-cta>Pedir acá</span></a></div>
+    <div class="br" data-suc="itu"><div><h3>Ituzaingó</h3><p>Coronel Pablo Zufriategui 1031</p><p class="open" data-open></p></div><dl><dt>Mediodía</dt><dd>Mié a Vie, 11:30 a 14:30</dd><dt>Noche</dt><dd>Lun a Dom, 18:00 a 23:00</dd></dl><a class="btn y" href="#"><span data-cta>Pedir acá</span></a></div>
+    <div class="br" data-suc="gor"><div><h3>Gorriti</h3><p>Gorriti 1201</p><p class="open" data-open></p></div><dl><dt>Mediodía</dt><dd>Mié a Vie, 11:30 a 14:30</dd><dt>Noche</dt><dd>Lun a Dom, 18:00 a 23:00</dd></dl><a class="btn y" href="#"><span data-cta>Pedir acá</span></a></div>
+  </div>
+</dialog>
+<script src="js/sucursales.js"></script>
+
+</body>
+</html>
