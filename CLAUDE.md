@@ -29,9 +29,15 @@ css/
   quienes-somos.css     Solo quienes-somos.html
   formularios.css       contacto.html y solicitar/*.html
 js/
-  sucursales.js         Modal "Hacer pedido / Ver menú" + "abierto ahora". Va en TODAS las páginas.
-  carrusel.js           Carruseles de eventos.html
-  linea-tiempo.js       Línea de tiempo de quienes-somos.html
+  sucursales.js         Modal "Hacer pedido / Ver menú" y sucursal elegida en la nav. Va en TODAS las páginas.
+  header-flotante.js    Nav fija arriba al bajar. Va en TODAS las páginas.
+  titulos.js            Ajuste óptico: alinea la primera letra de cada título (.h) con el margen. Va en TODAS las páginas.
+  hero.js               Home: ancho exacto de la frase del hero + nigiri que se va al bajar
+  carrusel.js           Carruseles ([data-car]) de home, eventos y quienes-somos. Infinitos, o con data-fin terminan en el último
+  galeria.js            quienes-somos.html: abre en grande las fotos de "10 años en fotos" (foto con zoom = cliqueable)
+  marquesina.js         Marquesinas (.marq): aceleran al pasar el mouse. Home y quienes-somos.html
+  opciones-barco.js     Elección de piezas y texto del botón en eventos.html
+  opciones.js           TEMPORAL: selector "Versión A/B/C" para comparar diseños ([data-variantes])
 img/                    Imágenes
 _archivo/               Páginas fuera de uso. No se publican en Vercel ni se linkean.
 ```
@@ -71,7 +77,8 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
 - **Nunca rutas absolutas** que empiecen con `/` (`href="/contacto"`): se rompen al abrir el archivo directo.
 - No activar `trailingSlash` en `vercel.json`: rompería las rutas relativas.
 - Para la home se usa `index.html` (no `./` ni `/`).
-- La nav y el footer llevan a las **secciones de la home** (`index.html#quienes-somos`, `#menu`, `#eventos`, `#sucursales`, `#resenas`). Las páginas internas se alcanzan desde los botones de cada sección ("Cómo empezó todo" → `quienes-somos.html`, "Contactanos" → `eventos.html`).
+- En la **home**, la nav lleva a sus secciones (`#quienes-somos`, `#menu`, `#sucursales`, `#eventos`). En las **páginas internas**, "Quiénes somos" y "Eventos" llevan a sus páginas (`quienes-somos.html`, `eventos.html`); "Nuestro menú" y "Sucursales" siguen yendo a la home. "Contacto" siempre va a `contacto.html`.
+- El footer lleva a las secciones de la home.
 - Anclas disponibles: `index.html#quienes-somos`, `index.html#menu`, `index.html#eventos`, `index.html#sucursales`, `index.html#resenas`, `eventos.html#foodtruck`, `eventos.html#catering`, `eventos.html#barcos`, `eventos.html#sushiman`. Si se borra o renombra un `id`, buscar y corregir los links que apuntan a él.
 - Links externos: `target="_blank" rel="noopener"`.
 
@@ -81,6 +88,10 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
   - Home: `global.css`
   - Internas: `global.css` → `internas.css` → `quienes-somos.css` o `formularios.css` según la página
 - Estilos nuevos en el archivo que corresponda según el alcance. Nada de bloques `<style>` nuevos dentro del HTML.
+- Componentes comunes (en `global.css`), usarlos siempre en lugar de crear variantes:
+  - Etiqueta: `<span class="lbl">Texto<svg aria-hidden="true"><use href="#astb"/></svg></span>`. Un solo tamaño; el espacio hasta el título es `--lbl-gap`.
+  - Encabezado de sección `.shead`: etiqueta, título (`.h`) y `.aside` con el texto. El texto arranca a la altura de las mayúsculas del título y el botón termina en su línea de base. Variante centrada: `.shead.c`.
+  - Botones `.btn` (`.y` `.k` `.r` `.b` `.g` `.o`) con el mismo hover en todo el sitio; lista con asteriscos `.ast-list`; carrusel `[data-car]`; marquesina `.marq`.
 - Usar las variables de `:root` (`--night`, `--cream`, `--ink`, `--yellow`, `--red`, `--blue`, `--green`, `--muted`, `--line`, `--m`, `--gap`...) en lugar de colores o medidas sueltas.
 - El único `style="..."` permitido en el HTML es el `object-position` de las fotos (para encuadrarlas) y la variable `--c` de los formularios.
 - El diseño es **desktop de ancho fijo 1440 px** (`html,body{width:1440px}`). Todavía no hay versión mobile: no agregar responsive salvo que se pida.
@@ -96,7 +107,7 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
 No hay plantillas ni includes: estos bloques están **copiados en cada página**. Si se cambia uno, hay que cambiarlo en **todas** (hoy son 7 páginas):
 
 - Banner de promo (`.banner`)
-- Navegación (`<nav class="nav">`)
+- Navegación (`<nav class="nav">`): igual en todas, salvo los links de "Quiénes somos" y "Eventos" (ver *Links y rutas*)
 - Footer (`<footer>`)
 - Modal de sucursales (`<dialog id="sucModal">`)
 
@@ -105,6 +116,7 @@ Después de cambiarlos, verificar con una búsqueda que todas las páginas queda
 ## Pendientes conocidos
 
 - Links de Fudo (pedidos y menú por sucursal): están en `#` dentro de `js/sucursales.js` (`TIENDA` y `PRODUCTOS`).
+- Hay secciones con varias versiones de diseño para elegir (selector "Versión A/B/C", `js/opciones.js`). Cuando se elija, dejar fija la clase elegida y borrar las demás versiones y el script.
 - "Ver todas en Google" (reseñas), WhatsApp y teléfono: sin destino real todavía.
 - Los formularios no envían nada (`onsubmit="return false"`).
 

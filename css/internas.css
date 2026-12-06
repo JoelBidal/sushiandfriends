@@ -1,53 +1,138 @@
-/* Páginas internas (todas menos la home): header oscuro, títulos y secciones de servicios.
+/* Páginas internas (todas menos la home): header oscuro, secciones de servicios y bloques de eventos.
    Se carga después de global.css. */
-/* ===== Página de eventos ===== */
-:root{--green:#5F6E1E;--warm:#1C1A17}
 .hdr{background:var(--night);color:var(--cream-ink)}
-.lbl svg{color:currentColor!important;right:-11px;top:-11px}
-.btn.g{background:var(--green);color:#fff}
-.sec{padding-top:100px;padding-bottom:80px}
-.cr{background:var(--cream)}.c2{background:var(--cream-2)}.dk{background:var(--warm);color:var(--cream-ink)}
-.shead .h{font-size:72px}
-.shead p+p{margin-top:14px}
-h1.h{font-size:84px!important}
-.qnav{display:flex;gap:40px;border-top:1px solid var(--line);padding-top:22px;margin-top:20px}
-.qnav a{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:500;color:var(--ink);text-decoration:none}
-.qnav i{width:10px;height:10px;display:block}.qnav .r{background:var(--red)}.qnav .b{background:var(--blue)}.qnav .g{background:var(--green)}
-.svc{padding:100px 0}
-.grid{display:grid;grid-template-columns:5fr 7fr;gap:64px;align-items:center}
-.grid.flip{grid-template-columns:7fr 5fr}
-.txt .h{font-size:46px;margin:22px 0 26px}
-.txt p{font-size:17px;max-width:470px}.txt p+p{margin-top:12px}
-.dk .txt p{color:rgba(248,246,223,.8)}.cr .txt p,.c2 .txt p{color:var(--muted)}
-.txt .btn{margin-top:30px}
-.car{min-width:0}
-.trk{display:flex;gap:var(--gap);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
-.trk::-webkit-scrollbar{display:none}
-.trk figure{flex:0 0 44%;height:520px;overflow:hidden;scroll-snap-align:start}
-.trk img{width:100%;height:100%;object-fit:cover}
-.cnav{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
-.cnav button{color:inherit}.dots{display:flex;gap:6px}.dots i{width:22px;height:2px;background:currentColor;opacity:.25}.dots i.on{opacity:1}
-.price{margin-top:80px}
-.sub{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-bottom:24px}
-.ops{display:grid;grid-template-columns:repeat(5,1fr);border:1.5px solid var(--ink)}
-.op{padding:26px 24px 22px;border-left:1.5px solid var(--ink);display:flex;flex-direction:column;gap:2px;text-align:left}
-.op:first-child{border-left:0}
-.op b{font-size:56px;font-weight:700;letter-spacing:-.03em;line-height:1}.op span{font-size:14px;color:var(--muted)}
-.op em{font-style:normal;font-size:20px;font-weight:500;margin-top:22px}
-.op.sel{background:var(--blue);color:#fff}.op.sel span{color:rgba(255,255,255,.75)}
-.fees{display:flex;align-items:center;gap:40px;margin-top:22px;font-size:16px}.fees .btn{margin-left:auto}.fees span{color:var(--muted)}.fees b{color:var(--ink);font-weight:600}
-.info{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}
-.info h4{font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:10px}
+.sec{padding-top:var(--sec);padding-bottom:var(--sec)}
+.cr{background:var(--cream);--sec-bg:var(--cream)}
+.c2{background:var(--cream-2);--sec-bg:var(--cream-2)}
+.dk{background:var(--warm);color:var(--cream-ink)}
+.shead>h1.h{font-size:84px;white-space:nowrap}
+.sec:has(h1)>.shead{--aside:440px}
+
+/* Lista con asteriscos en lugar de viñetas */
+.ast-ul{list-style:none}
+.ast-ul.r{--ast:var(--red)}.ast-ul.b{--ast:var(--blue)}.ast-ul.g{--ast:var(--green)}
+.ast-ul li{position:relative;padding-left:22px;margin-bottom:8px}
+.ast-ul li::before{content:"";position:absolute;left:0;top:.38em;width:11px;height:11px;background:var(--ast,currentColor);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='38' y='2' width='24' height='50'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(72 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(144 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(216 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg%3E%3Crect x='38' y='2' width='24' height='50'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(72 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(144 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(216 50 50)'/%3E%3Crect x='38' y='2' width='24' height='50' transform='rotate(288 50 50)'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
+
+/* ===== Eventos: hero y atajos a cada servicio (al pasar el mouse, el asterisco gira) ===== */
+/* Más aire arriba que abajo. Texto → línea, línea → atajos y atajos → fin de la sección: el mismo espacio */
+.ev-hero{--ev-aire:44px;padding-top:140px;padding-bottom:var(--ev-aire)}
+.ev-hero h1.h{font-size:84px}
+.ev-hero>p{font-size:19px;line-height:1.5;color:var(--muted);max-width:640px;margin-top:36px}
+.qnav{display:flex;gap:44px;border-top:1px solid var(--line);padding-top:var(--ev-aire);margin-top:var(--ev-aire)}
+.qnav a{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:500;letter-spacing:-.01em;color:var(--ink);text-decoration:none}
+.qnav svg{width:14px;height:14px;flex:none;transition:rotate .6s var(--ease)}
+.qnav .r{color:var(--red)}.qnav .b{color:var(--blue)}.qnav .g{color:var(--green)}
+.qnav a:hover svg{rotate:144deg}
+
+/* ===== Servicio: texto + carrusel pegado al borde de la pantalla ===== */
+/* Como en la home: el carrusel ocupa todo el alto, a 12px de los bordes; el texto lleva el aire */
+.svc{display:grid;grid-template-columns:560px 1fr;column-gap:80px;min-height:760px;padding:var(--gap) 0 var(--gap) var(--m)}
+.svc.flip{grid-template-columns:1fr 560px;padding:var(--gap) var(--m) var(--gap) 0}
+.svc.flip .car{order:-1}
+.txt{display:flex;flex-direction:column;justify-content:center;padding:88px 0}
+.txt .h{font-size:58px}
+.txt p{font-size:17px;line-height:1.55;max-width:500px;margin-top:20px}
+.txt .h+p{margin-top:36px}
+.txt .ast-list{margin-top:32px}
+.txt .btn{margin-top:44px;align-self:flex-start}
+.dk .txt p{color:var(--cream-78)}
+.cr .txt p,.c2 .txt p{color:var(--muted)}
+.cr .txt .ast-list,.c2 .txt .ast-list{color:var(--ink)}
+.svc .car{--ver:1.65}
+/* Catering: arriba el alto de dos renglones del título, abajo el de uno */
+#catering{--renglon:calc(72px * 1.02);padding-top:calc(var(--renglon) * 2);padding-bottom:var(--renglon)}
+#catering .shead{padding-bottom:0}
+/* Barcos: sección más baja (las opciones de abajo llevan la acción) */
+#barcos .svc{min-height:600px}
+#barcos .txt{padding:72px 0}
+/* Sushiman: texto arriba y el botón más abajo */
+#sushiman .txt{justify-content:flex-start}
+#sushiman .txt .btn{margin-top:72px}
+.svc .trk{height:100%}
+.svc .dots{position:absolute;left:24px;bottom:22px;color:var(--cream-ink)}
+.svc.flip .dots{left:auto;right:24px}
+
+/* ===== Elegí tu opción / experiencia ===== */
+.price{padding-top:80px;padding-bottom:var(--sec)}
+.sub{font-size:30px;font-weight:600;letter-spacing:-.02em;margin-bottom:28px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.info h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;margin-bottom:12px}
 .info p,.info li{font-size:15px;color:var(--muted);line-height:1.5}
-.info ul{list-style:none}.info li{padding-left:16px;position:relative;margin-bottom:6px}.info li::before{content:"";position:absolute;left:0;top:.62em;width:6px;height:6px;background:var(--green)}
+
+/* Opciones de barco: tarjetas tipo ticket. Se elige una y el botón dice cuántas piezas. */
+.ops{--op-bg:var(--cream-card);--op-fg:var(--ink);display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap)}
+.op{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 16px 26px;background:var(--op-bg);color:var(--op-fg);transition:transform .3s var(--ease),background-color .3s var(--ease),color .3s var(--ease)}
+.op:hover{transform:translateY(-4px)}
+.op b{font-size:64px;font-weight:700;letter-spacing:-.045em;line-height:1}
+.op span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.68;margin-top:8px}
+.op em{font-style:normal;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.op .sep{position:relative;align-self:stretch;margin:24px -16px 20px;height:0}
+.op .sep svg{display:none}
+.op.sel{--op-bg:var(--blue);--op-fg:#fff}
+.fees{display:flex;align-items:center;gap:40px;margin-top:28px;font-size:16px}
+.fees span{color:var(--muted)}
+.fees b{color:var(--ink);font-weight:600}
+.fees .btn{margin-left:auto}
+/* Versión A: ticket con muescas y línea punteada */
+.var-ticket .op .sep::before,.var-ticket .op .sep::after{content:"";position:absolute;top:-9px;width:16px;height:16px;border-radius:50%;background:var(--sec-bg,var(--cream-2))}
+.var-ticket .op .sep::before{left:-8px}.var-ticket .op .sep::after{right:-8px}
+.var-ticket .op .sep{border-top:1.5px dashed color-mix(in srgb,currentColor 35%,transparent)}
+/* Versión B: etiqueta con franja arriba y asterisco en la línea del precio */
+.var-etiqueta .op{border-top:6px solid var(--blue)}
+.var-etiqueta .op .sep{margin:24px 0 20px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.var-etiqueta .op .sep svg{display:block;position:absolute;left:50%;top:-9px;width:18px;height:18px;margin-left:-9px;padding:0 3px;box-sizing:content-box;background:var(--op-bg);color:var(--red);transition:rotate .6s var(--ease),background-color .3s}
+.var-etiqueta .op.sel .sep svg{color:var(--cream-ink)}
+.var-etiqueta .op:hover .sep svg{rotate:144deg}
+
+/* Experiencias de sushiman */
 .exs{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
-.ex{border:1.5px solid var(--ink);padding:28px 26px 26px;display:flex;flex-direction:column}
+.ex{position:relative;display:flex;flex-direction:column;padding:30px 28px 28px;background:var(--cream-card);transition:transform .3s var(--ease)}
+.ex:hover{transform:translateY(-4px)}
+/* Ilustraciones solo de contorno: "color" pinta la línea y "fill" el relleno, que es el color de fondo de la tarjeta */
+.ex .ilus{display:flex;align-items:flex-end;height:64px;margin-bottom:28px}
+.ex{--il-linea:var(--ink);--il-fondo:var(--cream-card)}
+.ex.alt{--il-fondo:var(--cream-2)}
+.ex .ilus svg{display:block;width:auto;height:100%;color:var(--il-linea);fill:var(--il-fondo);transition:rotate .6s var(--ease),scale .6s var(--ease);transform-origin:20% 80%}
+.ex:hover .ilus svg{rotate:-6deg}
 .ex h3{font-size:26px;font-weight:600;letter-spacing:-.025em;line-height:1.1}
-.ex p{font-size:15px;color:var(--muted);margin:14px 0 26px;flex:1}
+.ex p{font-size:15px;color:var(--muted);margin:14px 0 28px;flex:1}
 .ex .btn{align-self:flex-start}
-.ex.alt{background:var(--cream-2);border-color:transparent}
-.cta{background:var(--night);color:var(--cream-ink);padding-top:90px}
+.ex .pie{border-top:1px solid var(--line);padding-top:22px}
+/* La última tarjeta (comparar opciones) se distingue apenas: mismo armado, otro tono */
+.ex.alt{background:var(--cream-2)}
+/* Versión A: línea gruesa arriba, ilustración y botón separado por una línea */
+.var-linea .ex{border-top:5px solid var(--green)}
+.var-linea .ex.alt{border-top-color:var(--ink)}
+/* Versión B: tarjetas a color pleno */
+.var-pleno .ex:not(.alt){background:var(--green);color:var(--cream-ink);--il-linea:var(--cream-ink);--il-fondo:var(--green)}
+.var-pleno .ex:not(.alt) p{color:var(--cream-78)}
+.var-pleno .ex:not(.alt) .pie{border-top-color:var(--line-d)}
+.var-pleno .ex:not(.alt) .btn{--bg:var(--cream-ink);--hov:var(--yellow);color:var(--ink)}
+.var-pleno .ex.alt{background:var(--ink);color:var(--cream-ink);--il-linea:var(--cream-ink);--il-fondo:var(--ink);--o-fg:var(--cream-ink);--o-flip:var(--ink)}
+.var-pleno .ex.alt p{color:var(--cream-78)}
+.var-pleno .ex.alt .pie{border-top-color:var(--line-d)}
+/* Versión C: la ilustración grande, en un recuadro verde; la tarjeta sin fondo */
+.var-ilustrada .ex{background:none;padding:0;--il-linea:var(--cream-ink);--il-fondo:var(--green)}
+.var-ilustrada .ex .ilus{justify-content:center;height:220px;margin-bottom:24px;padding:44px 0;background:var(--green)}
+.var-ilustrada .ex .ilus svg{transform-origin:50% 80%}
+.var-ilustrada .ex:hover .ilus svg{rotate:-6deg;scale:1.06}
+.var-ilustrada .ex.alt{--il-fondo:color-mix(in srgb,var(--green) 55%,var(--ink))}
+.var-ilustrada .ex.alt .ilus{background:var(--il-fondo)}
+.var-ilustrada .ex p{margin-bottom:22px}
+
+/* ===== Cierre de eventos: separado del footer por el color ===== */
+.cta{background:var(--cream-2);padding-top:var(--sec)}
 .cta .wrap{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:56px}
-.cta .h{font-size:56px;white-space:nowrap}
-.strip5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);padding:0 var(--m) 90px}
-.strip5 img{height:300px;width:100%;object-fit:cover}
+.cta .h{font-size:64px}
+.strip5{display:grid;grid-template-columns:repeat(5,1fr);gap:var(--gap);padding:0 var(--m) var(--sec)}
+.strip5 img{height:300px}
+
+/* ===== Selector de versiones (temporal, para revisar opciones de diseño; js/opciones.js) ===== */
+.vsel{display:flex;align-items:center;gap:6px;margin-bottom:18px;font-size:13px;font-weight:600}
+.vsel span{color:var(--muted);margin-right:6px;text-transform:uppercase;letter-spacing:.08em;font-size:11px}
+.vsel button{border:1.5px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.vsel.fuera{margin:0;padding:18px var(--m)}
+.vsel button.on{background:var(--ink);color:var(--cream-ink)}
+.dk .vsel button{border-color:var(--cream-ink)}
+.dk .vsel button.on{background:var(--cream-ink);color:var(--ink)}
