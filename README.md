@@ -20,7 +20,7 @@ El sitio no se indexa en buscadores: hay un header `X-Robots-Tag` en `vercel.jso
 
 ## Publicación
 
-El repo está conectado a Vercel: cada push genera un deploy automático. Las ramas y Pull Requests generan un link de preview; `main` es el sitio publicado.
+El repo está conectado a Vercel: cada push a `main` genera un deploy automático. Se trabaja siempre sobre `main`, sin ramas ni Pull Requests.
 
 ## Reglas del proyecto
 

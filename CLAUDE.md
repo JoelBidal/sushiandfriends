@@ -64,7 +64,7 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
 ## Nomenclatura de archivos
 
 - Minúsculas, palabras separadas con guiones (`kebab-case`), en español, **sin tildes ni ñ**: `quienes-somos.html`, `resenas.html`.
-- **Sin versiones en el nombre** (`home-v25.html`, `eventos-final2.html`): el historial lo lleva git. Para probar una variante, se trabaja en una rama.
+- **Sin versiones en el nombre** (`home-v25.html`, `eventos-final2.html`): el historial lo lleva git. Para comparar variantes de una sección se usa el selector "Versión A/B" (`js/opciones.js`).
 - Formularios para pedir un servicio: van en `solicitar/` con el nombre del servicio (`solicitar/foodtruck.html`). El de contacto es la excepción: va en la raíz (`contacto.html`).
 - Una página nueva va en la raíz salvo que pertenezca a un grupo (como `solicitar/`).
 - CSS y JS nuevos: un archivo por página o por comportamiento, con nombre descriptivo (`css/menu.css`, `js/filtros-menu.js`).
@@ -130,6 +130,6 @@ Después de cambiarlos, verificar con una búsqueda que todas las páginas queda
 
 - Antes de empezar: `git pull` para traer lo último.
 - Commits chicos y con mensaje descriptivo en español ("Agrega página de menú", "Corrige link de sucursales en footer").
-- Recomendado: cada cambio en su propia rama y Pull Request a `main`. Vercel genera un link de preview por cada rama/PR; lo que entra a `main` es lo que queda publicado.
+- **Se trabaja siempre sobre `main`. No se usan ramas ni Pull Requests** en este proyecto: la idea es iterar rápido. Todo commit va directo a `main` y cada push genera automáticamente el deploy en Vercel.
 - No subir archivos de sistema ni secretos (ver `.gitignore`).
 - Antes de hacer commit: abrir las páginas tocadas en el navegador y probar los links que se cambiaron.
