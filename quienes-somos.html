@@ -14,107 +14,95 @@
 <body>
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <symbol id="astb" viewBox="0 0 100 100"><g fill="currentColor"><rect x="38" y="2" width="24" height="50" transform="rotate(0 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(72 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(144 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(216 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(288 50 50)"/></g></symbol>
+    <symbol id="ico-idea" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 0 0-3.7 10.7c.7.6 1.2 1.4 1.2 2.3h5c0-.9.5-1.7 1.2-2.3A6 6 0 0 0 12 3z"/></g></symbol>
+<symbol id="ico-local" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l1.6-4.5h14.8L21 8"/><path d="M3 8a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 11v9.5h15V11M10 20.5V15h4v5.5"/></g></symbol>
+<symbol id="ico-casas" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1.5 20.5h21M2.5 20.5v-9l5-4 5 4v9M14.5 20.5v-6.5l3.5-3 3.5 3v6.5M6 20.5v-4h3v4M16.5 20.5v-3h3v3"/></g></symbol>
+<symbol id="ico-calle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.5V6h11v10.5M13 9h4l4 4.5v3h-2.3M14.5 9v4.5H21M2 16.5h2.3M8.7 16.5h5.6"/><circle cx="6.5" cy="17" r="2.2"/><circle cx="16.5" cy="17" r="2.2"/></g></symbol>
+<symbol id="ico-hoy" viewBox="-6 -6 112 112"><path d="M38 2L62 2L62 33.48L91.94 23.75L99.36 46.58L69.42 56.31L87.92 81.78L68.51 95.89L50 70.42L31.49 95.89L12.08 81.78L30.58 56.31L.64 46.58L8.06 23.75L38 33.48Z" fill="none" stroke="currentColor" stroke-width="7" stroke-linejoin="round"/></symbol>
+<symbol id="corazon" viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.7l-1.2-1.1C6.1 15.4 3 12.6 3 9.1 3 6.3 5.2 4 8 4c1.6 0 3 .7 4 1.9C13 4.7 14.4 4 16 4c2.8 0 5 2.3 5 5.1 0 3.5-3.1 6.3-7.8 10.5L12 20.7z"/></symbol>
+<symbol id="astb" viewBox="0 0 100 100"><g fill="currentColor"><rect x="38" y="2" width="24" height="50" transform="rotate(0 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(72 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(144 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(216 50 50)"/><rect x="38" y="2" width="24" height="50" transform="rotate(288 50 50)"/></g></symbol>
     <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></symbol>
   </defs>
 </svg>
-<div class="top">
 <div class="banner">
   <span><b>Todos los miércoles 25% OFF en Woks</b> y <b>los jueves 15% OFF en Tablas de sushi</b></span>
   <button class="link" data-modal="pedir">Aprovechá la promo</button>
 </div>
-<header class="hdr"><div class="wrap"><div class="nav-hold"><nav class="nav">
+<header class="hdr"><div class="wrap"><nav class="nav">
       <a class="nav-logo" href="index.html"><img class="logo" src="img/logo-horizontal.svg" alt="Sushi & Friends"></a>
       <ul><li><a href="quienes-somos.html">Quiénes somos</a></li><li><a href="index.html#menu">Nuestro menú</a></li><li><a href="index.html#sucursales">Sucursales</a></li><li><a href="eventos.html">Eventos</a></li><li><a href="contacto.html">Contacto</a></li></ul>
       <div class="nav-act">
         <button class="btn y" data-modal="pedir">Hacer pedido</button>
       </div>
-    </nav></div></div></header>
-</div>
+    </nav></div></header>
 
-<!-- Héroe: dos versiones para elegir -->
+<!-- Héroe -->
 <section class="hero2 wrap">
-  <div data-variantes="A,C" data-nombre="qs-hero">
-    <!-- A: el sello a color apoyado sobre una foto -->
-    <div class="hv hv-a" data-version="A">
-      <div>
-        <h1 class="h"><span class="lt">Diez años buscando</span><br>la pieza perfecta.</h1>
-        <p>Empezó como una idea entre amigos: hacer el sushi que nosotros mismos queríamos comer. Esa obsesión no cambió.</p>
-      </div>
-      <figure class="foto"><img src="img/h11.jpg" alt="" style="object-position:40% 40%"><span class="sello">+10 años de obsesión</span></figure>
-    </div>
-    <!-- C: simple, con el sello derecho dentro del título -->
-    <div class="hv hv-c" data-version="C" hidden>
-      <h1 class="h"><span class="lt">Diez años buscando</span><br>la pieza perfecta <span class="sello">+10 años de obsesión</span></h1>
-      <p>Empezó como una idea entre amigos: hacer el sushi que nosotros mismos queríamos comer. Esa obsesión no cambió.</p>
-    </div>
+  <div class="hv">
+    <span class="sello">+10 años de obsesión</span>
+    <h1 class="h"><span class="lt">Diez años buscando</span><br>la pieza perfecta</h1>
+    <p>Empezó como una idea entre amigos: hacer el sushi que nosotros mismos queríamos comer. Esa obsesión no cambió.</p>
   </div>
 </section>
 
-<!-- En fotos -->
+<!-- En fotos: marquesina de fotos de borde a borde, sin texto (cada foto con su proporción original) -->
 <section class="album">
   <div class="wrap"><h2 class="h"><span class="lt">10 años</span> en fotos</h2></div>
-  <div class="wrap agrid" data-galeria>
-    <figure class="al a"><img src="img/h11.jpg" alt=""><figcaption class="h">Primer local</figcaption></figure>
-    <figure class="al b"><img src="img/p19.jpg" alt="" style="object-position:50% 15%"><figcaption class="h">Foodtruck</figcaption></figure>
-    <figure class="al c"><img src="img/h13.jpg" alt=""><figcaption class="h">Entre friends</figcaption></figure>
-    <figure class="al d"><img src="img/p01.jpg" alt=""><figcaption class="h">Primer evento</figcaption></figure>
-    <figure class="al e"><img src="img/p00.jpg" alt=""><figcaption class="h">Moreno</figcaption></figure>
-    <figure class="al f"><img src="img/h9.jpg" alt=""><figcaption class="h">La cocina</figcaption></figure>
-    <figure class="al g"><img src="img/p11.jpg" alt=""><figcaption class="h">Brindis</figcaption></figure>
+  <div class="fmarq" data-galeria>
+    <figure class="al"><div class="ft"><img src="img/h11.jpg" alt="Primer local" width="1084" height="1600"></div><figcaption>Primer local</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/p19.jpg" alt="Foodtruck" width="1200" height="1600"></div><figcaption>Foodtruck</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/h13.jpg" alt="Entre friends" width="1074" height="1600"></div><figcaption>Entre friends</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/p01.jpg" alt="Primer evento" width="1200" height="1600"></div><figcaption>Primer evento</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/p00.jpg" alt="Moreno" width="1261" height="1600"></div><figcaption>Moreno</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/h9.jpg" alt="La cocina" width="1080" height="1600"></div><figcaption>La cocina</figcaption></figure>
+    <figure class="al"><div class="ft"><img src="img/p11.jpg" alt="Gorriti" width="1267" height="1600"></div><figcaption>Gorriti</figcaption></figure>
   </div>
 </section>
 
-<!-- Nuestra historia: dos versiones de carrusel (A: tarjetas iguales; B: tamaños distintos, alineadas abajo) -->
+<!-- Nuestra historia -->
 <section class="hist">
   <div class="wrap">
     <span class="lbl">Nuestra historia<svg aria-hidden="true"><use href="#astb"/></svg></span>
     <h2 class="h"><span class="lt">Cómo llegamos</span><br>hasta acá</h2>
   </div>
-  <div class="wrap" data-variantes="A:carrusel,B:tamanos" data-nombre="qs-historia">
-    <div class="car tl" data-car data-fin data-version="A">
-      <ol class="trk">
-        <li class="st"><figure><img src="img/h13.jpg" alt=""></figure><h3>La idea</h3><p>Un grupo de amigos que no encontraba el sushi que quería comer. Así que decidió hacerlo ellos mismos.</p></li>
-        <li class="st"><figure><img src="img/h11.jpg" alt=""></figure><h3>El primer local</h3><p>Nace Sushi &amp; Friends en Moreno. Sin resignar nada, desde el día uno.</p></li>
-        <li class="st"><figure><img src="img/p00.jpg" alt=""></figure><h3>Las nuevas casas</h3><p>Se suman Ituzaingó y Gorriti. Misma obsesión, nuevas direcciones.</p></li>
-        <li class="st"><figure><img src="img/p19.jpg" alt="" style="object-position:50% 15%"></figure><h3>La calle</h3><p>Arrancan los foodtrucks. Si no venís vos, vamos nosotros: ferias, eventos, festivales.</p></li>
-        <li class="st"><figure><img src="img/p11.jpg" alt=""></figure><h3>Hoy</h3><p>3 sucursales, 2 foodtrucks. Más gente, más lugares, la misma pregunta de siempre: ¿esto sigue siendo tan bueno como el primer día?</p></li>
-      </ol>
-      <div class="car-nav"></div>
+  <!-- Foto fija a la izquierda; los hitos pasan a la derecha y la foto cambia con el hito activo (js/historia.js) -->
+  <div class="wrap hs">
+    <div class="hs-fotos" aria-hidden="true">
+      <div class="ph-empty"><span>Foto</span></div>
+      <div class="ph-empty"><span>Foto</span></div>
+      <div class="ph-empty"><span>Foto</span></div>
+      <div class="ph-empty"><span>Foto</span></div>
+      <div class="ph-empty"><span>Foto</span></div>
     </div>
-    <div class="car tl cv" data-car data-fin data-version="B" hidden>
-      <ol class="trk">
-        <li class="st s1"><figure><img src="img/h13.jpg" alt=""></figure><h3>La idea</h3><p>Un grupo de amigos que no encontraba el sushi que quería comer. Así que decidió hacerlo ellos mismos.</p></li>
-        <li class="st s2"><figure><img src="img/h11.jpg" alt=""></figure><h3>El primer local</h3><p>Nace Sushi &amp; Friends en Moreno. Sin resignar nada, desde el día uno.</p></li>
-        <li class="st s3"><figure><img src="img/p00.jpg" alt=""></figure><h3>Las nuevas casas</h3><p>Se suman Ituzaingó y Gorriti. Misma obsesión, nuevas direcciones.</p></li>
-        <li class="st s4"><figure><img src="img/p19.jpg" alt="" style="object-position:50% 15%"></figure><h3>La calle</h3><p>Arrancan los foodtrucks. Si no venís vos, vamos nosotros: ferias, eventos, festivales.</p></li>
-        <li class="st s5"><figure><img src="img/p11.jpg" alt=""></figure><h3>Hoy</h3><p>3 sucursales, 2 foodtrucks. Más gente, más lugares, la misma pregunta de siempre: ¿esto sigue siendo tan bueno como el primer día?</p></li>
-      </ol>
-      <div class="car-nav"></div>
-    </div>
+    <ol class="hs-pasos">
+      <li class="hs-paso"><svg class="ico" aria-hidden="true"><use href="#ico-idea"/></svg><h3>La idea</h3><p>Un grupo de amigos que no encontraba el sushi que quería comer. Así que decidió hacerlo ellos mismos.</p></li>
+      <li class="hs-paso"><svg class="ico" aria-hidden="true"><use href="#ico-local"/></svg><h3>El primer local</h3><p>Nace Sushi &amp; Friends en Moreno. Sin resignar nada, desde el día uno.</p></li>
+      <li class="hs-paso"><svg class="ico" aria-hidden="true"><use href="#ico-casas"/></svg><h3>Las nuevas casas</h3><p>Se suman Ituzaingó y Gorriti. Misma obsesión, nuevas direcciones.</p></li>
+      <li class="hs-paso"><svg class="ico" aria-hidden="true"><use href="#ico-calle"/></svg><h3>La calle</h3><p>Arrancan los foodtrucks. Si no venís vos, vamos nosotros: ferias, eventos, festivales.</p></li>
+      <li class="hs-paso"><svg class="ico" aria-hidden="true"><use href="#ico-hoy"/></svg><h3>Hoy</h3><p>3 sucursales, 2 foodtrucks. Más gente, más lugares, la misma pregunta de siempre: ¿esto sigue siendo tan bueno como el primer día?</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- Lo que no negociamos: simple o a color -->
-<section class="forma wrap" data-variantes="A:simple,B:color" data-nombre="qs-forma">
+<!-- Lo que no negociamos: fondo rojo con el contorno de un asterisco gigante -->
+<section class="forma wrap">
+  <svg class="ast-fondo" viewBox="0 0 100 100" aria-hidden="true"><path d="M38 2L62 2L62 33.48L91.94 23.75L99.36 46.58L69.42 56.31L87.92 81.78L68.51 95.89L50 70.42L31.49 95.89L12.08 81.78L30.58 56.31L.64 46.58L8.06 23.75L38 33.48Z" vector-effect="non-scaling-stroke"/></svg>
   <span class="lbl">Lo que no negociamos<svg aria-hidden="true"><use href="#astb"/></svg></span>
   <p class="big">Preferimos abrir <b>pocos lugares</b>, pero que se sientan <b>tan nuestros como el primero.</b></p>
   <p class="sm">Cada sucursal nueva pasa la misma prueba: ¿esto sigue siendo tan bueno como lo que arrancamos hace 10 años?</p>
 </section>
 
-<!-- Equipo: dos versiones -->
+<!-- Equipo: título a la izquierda, tarjetas a la derecha -->
 <section class="team wrap">
-  <div data-variantes="A:clasico,B:lateral" data-nombre="qs-equipo">
-    <div class="team-in">
-      <div class="team-h">
-        <span class="lbl">El equipo<svg aria-hidden="true"><use href="#astb"/></svg></span>
-        <h2 class="h"><span class="lt">Los friends</span><br>detrás del sushi</h2>
-      </div>
-      <div class="tgrid">
-        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Nombre Apellido</h3><p class="rol">Rol en Sushi &amp; Friends</p><p class="fav"><span>Su favorito:</span> pieza favorita</p></div>
-        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Nombre Apellido</h3><p class="rol">Rol en Sushi &amp; Friends</p><p class="fav"><span>Su favorito:</span> pieza favorita</p></div>
-        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Nombre Apellido</h3><p class="rol">Rol en Sushi &amp; Friends</p><p class="fav"><span>Su favorito:</span> pieza favorita</p></div>
-      </div>
+  <div class="team-in">
+    <div class="team-h">
+      <span class="lbl">El equipo<svg aria-hidden="true"><use href="#astb"/></svg></span>
+      <h2 class="h"><span class="lt">Los friends</span><br>detrás del sushi</h2>
+    </div>
+    <div class="tgrid">
+        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Martín Herrera</h3><p class="rol">Fundador y sushiman</p><p class="fav"><svg role="img" aria-label="Su favorito"><use href="#corazon"/></svg>Nigiri de salmón flambeado</p></div>
+        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Sofía Benítez</h3><p class="rol">Jefa de cocina</p><p class="fav"><svg role="img" aria-label="Su favorito"><use href="#corazon"/></svg>Pancho Sushi</p></div>
+        <div class="tm"><div class="ph-empty"><span>Foto</span></div><h3>Lucas Ferreyra</h3><p class="rol">Foodtrucks y eventos</p><p class="fav"><svg role="img" aria-label="Su favorito"><use href="#corazon"/></svg>Terimaki</p></div>
     </div>
   </div>
 </section>
@@ -162,8 +150,8 @@
 <script src="js/header-flotante.js"></script>
 <script src="js/anclas.js"></script>
 <script src="js/titulos.js"></script>
-<script src="js/carrusel.js"></script>
 <script src="js/galeria.js"></script>
-<script src="js/opciones.js"></script>
+<script src="js/fotos-marquesina.js"></script>
+<script src="js/historia.js"></script>
 </body>
 </html>

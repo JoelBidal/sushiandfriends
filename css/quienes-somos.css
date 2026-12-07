@@ -5,78 +5,74 @@
 .hero2{padding-top:96px;padding-bottom:var(--sec)}
 .hv p{font-size:20px;line-height:1.4;letter-spacing:-.015em;max-width:520px;margin-top:36px}
 .hv .h{font-size:72px;white-space:nowrap}
-/* "+10 años de obsesión": píldora a color pleno, distinta de la etiqueta de sección */
-.sello{display:inline-flex;align-items:center;border-radius:99px;padding:14px 28px;background:var(--red);color:#fff;font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1;text-transform:uppercase;white-space:nowrap}
-/* A: el sello inclinado, apoyado sobre la esquina de una foto */
-.hv-a{display:grid;grid-template-columns:1fr minmax(320px,470px);column-gap:clamp(48px,5.5vw,80px);align-items:end}
-.hv-a>div{display:flex;flex-direction:column}
-.hv-a .foto{position:relative;height:500px}
-.hv-a .foto img{height:100%}
-.hv-a .sello{position:absolute;left:-70px;bottom:56px;rotate:-7deg;box-shadow:0 14px 28px -14px rgba(14,13,12,.55)}
-/* C: simple, el sello derecho dentro del título */
-.hv-c .sello{font-size:22px;padding:12px 22px;vertical-align:middle;margin-left:14px;translate:0 -.25em}
+/* "+10 años de obsesión": píldora a color pleno arriba del título, distinta de la etiqueta de sección */
+.hv{display:flex;flex-direction:column;align-items:flex-start}
+.sello{display:inline-flex;align-items:center;border-radius:99px;padding:12px 16px;background:var(--blue);color:#fff;font-size:22px;font-weight:700;letter-spacing:-.001em;line-height:1;text-transform:uppercase;white-space:nowrap}
+.hv .h{margin-top:32px}
 
-/* ===== En fotos: galería desordenada ===== */
-.album{background:var(--night);color:var(--cream-ink);padding:var(--sec) 0}
-.album .wrap>.h,.hist .wrap>.h,.team-h .h{font-size:72px}
-.agrid{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:90px;gap:30px;margin-top:56px}
-.al{position:relative;overflow:hidden}
-.al::after{content:"";position:absolute;inset:50% 0 0 0;background:linear-gradient(0deg,rgba(14,13,12,.7),rgba(14,13,12,0))}
-.al{cursor:pointer}
-.al img{transition:transform .8s var(--ease)}
-.al:focus-visible{outline:2px solid var(--yellow);outline-offset:4px}
-.al:hover img{transform:scale(1.04)}
-.al figcaption{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;font-size:26px;color:var(--cream-ink)}
-.al.a{grid-column:1/6;grid-row:1/6}.al.b{grid-column:6/9;grid-row:1/4}.al.c{grid-column:9/13;grid-row:1/5}
-.al.d{grid-column:6/9;grid-row:4/7}.al.e{grid-column:9/13;grid-row:5/7}
-.al.f{grid-column:1/6;grid-row:6/10}.al.g{grid-column:6/13;grid-row:7/10}
+/* ===== En fotos: marquesina de fotos =====
+   De borde a borde, sin contenedor ni texto. Gira sola a velocidad fija, como la marquesina de texto
+   (animación marq de css/global.css). Todas con el mismo alto y su proporción original (sin recorte).
+   js/fotos-marquesina.js duplica las fotos para que el giro no tenga salto; al hacer clic se abren
+   en grande (js/galeria.js, que usa el <figcaption> oculto como título). */
+.album{background:var(--cream-2);padding:var(--sec) 0;overflow-x:clip}
+.album .wrap>.h,.hist .wrap>.h{font-size:72px}
+.fmarq{display:flex;width:max-content;margin-top:56px;animation:marq 70s linear infinite}
+.fmarq .al{flex:none;height:clamp(300px,30vw,460px);margin-right:20px;cursor:pointer}
+.fmarq .al:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.fmarq .ft{height:100%;overflow:hidden}
+.fmarq img{width:auto;height:100%;transition:transform .8s var(--ease)}
+.fmarq .al:hover img{transform:scale(1.04)}
+.fmarq figcaption{display:none}
+@media (prefers-reduced-motion:reduce){.fmarq{animation:none}}
 
 /* ===== Nuestra historia ===== */
+/* Foto fija (sticky) a la izquierda y los hitos a la derecha. El hito que pasa por la línea del 40%
+   de la pantalla se resalta y su foto aparece con un fundido (js/historia.js).
+   Por ahora son placeholders (.ph-empty) hasta tener las fotos: se reemplazan por <img>, una por hito y en el mismo orden */
 .hist{background:var(--cream);padding:var(--sec) 0}
-.hist .wrap+.vsel,.hist [data-variantes]{margin-top:56px}
-.st{list-style:none}
-.st figure{overflow:hidden}
-.st h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:22px}
-.st p{font-size:16px;color:var(--muted);margin-top:8px;max-width:400px}
-/* Los dos carruseles llegan hasta el borde derecho de la pantalla: la última tarjeta se ve cortada a la mitad */
-.hist .car{margin-right:calc(var(--m)*-1)}
-.tl .trk{list-style:none}
-.tl .car-nav{margin-top:28px}
-/* A: tarjetas iguales y grandes */
-.tl{--ver:2.5}
-.tl .st figure{height:440px}
-/* B: tamaños muy distintos entre tarjetas; fotos apoyadas sobre la misma línea, así los títulos quedan alineados */
-.cv{--alto:560px}
-.cv .trk{align-items:flex-start;gap:24px}
-.cv .trk>.st{flex:0 0 var(--an);padding-top:calc(var(--alto) - var(--al))}
-.cv .st figure{height:var(--al)}
-.cv .s1{--an:560px;--al:560px}.cv .s2{--an:300px;--al:240px}.cv .s3{--an:460px;--al:420px}
-.cv .s4{--an:280px;--al:350px}.cv .s5{--an:520px;--al:500px}
+.hs{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,480px);column-gap:clamp(48px,6vw,110px);align-items:start;margin-top:56px}
+.hs-fotos{position:sticky;top:calc(var(--nav-h-fija) + 40px);height:min(calc(100vh - var(--nav-h-fija) - 80px),640px);overflow:hidden}
+.hs-fotos>*{position:absolute;inset:0;opacity:0;scale:1.04;transition:opacity .7s var(--ease),scale 1.2s var(--ease)}
+.hs-fotos>.on{opacity:1;scale:1}
+/* Placeholders: un color de marca por hito, para que se note el fundido al cambiar. Se va con las fotos */
+.hs-fotos>.ph-empty:nth-child(1){background-color:var(--yellow);color:var(--ink)}
+.hs-fotos>.ph-empty:nth-child(2){background-color:var(--red);color:var(--cream-ink)}
+.hs-fotos>.ph-empty:nth-child(3){background-color:var(--blue);color:var(--cream-ink)}
+.hs-fotos>.ph-empty:nth-child(4){background-color:var(--green);color:var(--cream-ink)}
+.hs-fotos>.ph-empty:nth-child(5){background-color:var(--night);color:var(--cream-ink);background-image:repeating-linear-gradient(135deg,transparent 0 14px,rgba(248,246,223,.06) 14px 15px)}
+.hs-pasos{list-style:none}
+.hs-paso{min-height:46vh;padding:36px 0;border-top:1px solid var(--line);opacity:.3;transition:opacity .5s var(--ease)}
+/* El último hito es alto: la foto sigue fija un buen rato después de que se activa */
+.hs-paso:last-child{min-height:80vh}
+.hs-paso.on{opacity:1}
+/* Ícono de cada hito (idea, local, casas, foodtruck y el contorno del asterisco de la marca para "Hoy") */
+.hs-paso .ico{display:block;width:40px;height:40px;color:var(--red)}
+.hs-paso h3{font-size:40px;font-weight:600;letter-spacing:-.03em;line-height:1.05;margin-top:18px}
+.hs-paso p{font-size:18px;line-height:1.45;color:var(--muted);margin-top:14px;max-width:440px}
 
 /* ===== Lo que no negociamos ===== */
-.forma{background:var(--cream-2);padding-top:var(--sec);padding-bottom:var(--sec);text-align:center;display:flex;flex-direction:column;align-items:center}
+.forma{position:relative;isolation:isolate;overflow:hidden;background:var(--red);color:var(--cream-ink);padding-top:70px;padding-bottom:70px;text-align:center;display:flex;flex-direction:column;align-items:center}
+/* Fondo: solo el contorno de un asterisco gigante, cortado por los bordes de la sección */
+.ast-fondo{position:absolute;z-index:-1;width:760px;height:760px;right:-300px;top:-150px;rotate:12deg;fill:none;stroke:var(--cream-ink);stroke-width:2;opacity:.05;pointer-events:none}
 .forma .lbl{align-self:center}
 .forma .big{font-size:56px;font-weight:300;line-height:1.12;letter-spacing:-.03em;max-width:1100px;margin-top:32px;text-wrap:balance}
 .forma .big b{font-weight:700}
-.forma .sm{font-size:18px;color:var(--muted);max-width:560px;margin-top:28px}
-.forma.var-color{background:var(--red);color:var(--cream-ink)}
-.forma.var-color .sm{color:var(--cream-78)}
+.forma .sm{font-size:18px;color:var(--cream-78);max-width:560px;margin-top:28px}
 
 /* ===== Equipo ===== */
 .team{padding-top:var(--sec);padding-bottom:var(--sec)}
 .team-h{display:flex;flex-direction:column}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tm .ph-empty{height:460px}
+.tm .ph-empty{aspect-ratio:8/9}   /* un poco más alta que ancha */
 .tm h3{font-size:24px;font-weight:600;letter-spacing:-.02em;margin-top:18px}
 .tm .rol{font-size:15px;color:var(--muted);margin-top:2px}
-.tm .fav{font-size:15px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
-.tm .fav span{color:var(--muted)}
-/* A: título arriba, tarjetas grandes abajo */
-.var-clasico .tgrid{margin-top:56px}
-/* B: título a la izquierda, tarjetas más chicas a la derecha */
-.var-lateral .team-in{display:grid;grid-template-columns:400px 1fr;column-gap:60px;align-items:start}
-.var-lateral .team-h .h{font-size:56px}
-.var-lateral .tm .ph-empty{height:340px}
+.tm .fav{display:flex;align-items:center;gap:8px;font-size:15px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(21,19,17,.08)}
+/* Corazón = "su favorito" */
+.tm .fav svg{width:16px;height:16px;flex:none;color:var(--red)}
+/* Título a la izquierda, tarjetas a la derecha */
+.team-in{display:grid;grid-template-columns:400px 1fr;column-gap:60px;align-items:start}
+.team-h .h{font-size:56px}
 
 /* ===== Trayectoria: el toque de color de la página ===== */
 
