@@ -1,9 +1,10 @@
 /* Hero de la home (index.html).
    1. Ajusta la frase "Rompimos el molde..." para que ocupe exacto el ancho de las fotos:
       la R arranca en el borde de la primera y el rojo de "entre friends" termina en el de la última.
-   2. Al bajar, el nigiri se agranda y se va para arriba pasando por delante de todo (también del header)
-      y deja ver el logo.
-   3. Las 5 fotos aparecen recién cuando se empieza a bajar y se descubre el logo. */
+   2. Al bajar, efecto de profundidad sutil: el nigiri se aleja (se achica un poco y se apaga apenas)
+      y pasa por detrás del logo Sushi & Friends, que queda quieto. El nigiri escala hacia el centro
+      del logo (transform-origin en css/global.css) y nunca tapa el banner ni la nav.
+   3. Las 5 fotos aparecen recién cuando se empieza a bajar. */
 (function(){
   var band=document.querySelector('.hero-band'),strip=document.querySelector('.strip'),nigiri=document.querySelector('.art.nigiri');
   var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,18 +26,24 @@
   function mostrarFotos(){if(strip&&strip.classList.contains('espera')){strip.classList.remove('espera');strip.classList.add('ver')}}
   if(strip&&!quieto&&window.scrollY<UMBRAL)strip.classList.add('espera');
 
+  /* Profundidad. Cámara a distancia P; el logo está en z = 0. El nigiri arranca adelante (z = Z_NIGIRI)
+     y retrocede FONDO px: cuando su z pasa a ser negativo queda detrás del logo (.atras).
+     Escala aparente = (P - Z_NIGIRI) / (P - z), así en reposo es 1. Al final del recorrido queda en ~0,86. */
+  var P=1000,Z_NIGIRI=60,FONDO=160,RECORRIDO=240;
   var actual=0,destino=0,cuadro=0;
   function mover(){
-    actual+=(destino-actual)*.09;
+    actual+=(destino-actual)*.14;
     if(Math.abs(destino-actual)<.0005)actual=destino;
-    nigiri.style.transform='translate3d(0,'+(-actual*720)+'px,0) scale('+(1+actual*.9)+') rotate('+(-actual*8)+'deg)';
-    nigiri.classList.toggle('vuela',actual>.003);
+    var zN=Z_NIGIRI-FONDO*actual;
+    nigiri.style.transform='scale('+((P-Z_NIGIRI)/(P-zN))+')';
+    nigiri.style.opacity=1-.18*actual;
+    nigiri.classList.toggle('atras',zN<0);
     cuadro=actual!==destino?requestAnimationFrame(mover):0;
   }
   function alBajar(){
     if(window.scrollY>UMBRAL)mostrarFotos();
     if(!nigiri||quieto)return;
-    destino=Math.min(window.scrollY/820,1.3);if(!cuadro)cuadro=requestAnimationFrame(mover);
+    destino=Math.min(window.scrollY/RECORRIDO,1);if(!cuadro)cuadro=requestAnimationFrame(mover);
   }
   window.addEventListener('scroll',alBajar,{passive:true});
   alBajar();

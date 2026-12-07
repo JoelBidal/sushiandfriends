@@ -29,16 +29,16 @@ css/
   quienes-somos.css     Solo quienes-somos.html
   formularios.css       contacto.html y solicitar/*.html
 js/
-  sucursales.js         Modal "Hacer pedido / Ver menú" y sucursal elegida en la nav. Va en TODAS las páginas.
+  sucursales.js         Modal "Hacer pedido / Ver menú" con las 3 sucursales. Va en TODAS las páginas.
   header-flotante.js    Nav fija arriba al bajar. Va en TODAS las páginas.
+  anclas.js             Links a una sección de la misma página (index.html#menu estando en la home): scroll suave, sin recargar. Va en TODAS las páginas.
   titulos.js            Ajuste óptico: alinea la primera letra de cada título (.h) con el margen. Va en TODAS las páginas.
-  hero.js               Home: ancho exacto de la frase del hero + nigiri que se va al bajar
-  carrusel.js           Carruseles ([data-car]) de home, eventos y quienes-somos. Infinitos, o con data-fin terminan en el último
+  hero.js               Home: ancho exacto de la frase del hero + profundidad al bajar (el nigiri se aleja y pasa detrás del logo, que queda quieto)
+  carrusel.js           Carruseles ([data-car]) de home, eventos y quienes-somos. Agrega las flechas de navegación. Nunca avanzan solos. Infinitos, o con data-fin terminan en el último
   galeria.js            quienes-somos.html: abre en grande las fotos de "10 años en fotos" (foto con zoom = cliqueable)
-  marquesina.js         Marquesinas (.marq): aceleran al pasar el mouse. Home y quienes-somos.html
   opciones-barco.js     Elección de piezas y texto del botón en eventos.html
   opciones.js           TEMPORAL: selector "Versión A/B/C" para comparar diseños ([data-variantes])
-img/                    Imágenes
+img/                    Imágenes y video (video-delivery.mp4: fondo de "Delivery y take away" en la home)
 _archivo/               Páginas fuera de uso. No se publican en Vercel ni se linkean.
 ```
 
@@ -73,14 +73,15 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
 ## Links y rutas
 
 - Siempre **rutas relativas con `.html`**: `href="eventos.html"`, `href="solicitar/foodtruck.html"`. Así el sitio funciona igual abriendo el archivo directo en el navegador, en un servidor local y en Vercel.
-- Desde `solicitar/` se antepone `../`: `href="../contacto.html"`, `src="../img/logo.png"`, `href="../css/global.css"`.
+- Desde `solicitar/` se antepone `../`: `href="../contacto.html"`, `src="../img/logo-horizontal.svg"`, `href="../css/global.css"`.
 - **Nunca rutas absolutas** que empiecen con `/` (`href="/contacto"`): se rompen al abrir el archivo directo.
 - No activar `trailingSlash` en `vercel.json`: rompería las rutas relativas.
 - Para la home se usa `index.html` (no `./` ni `/`).
 - En la **home**, la nav lleva a sus secciones (`#quienes-somos`, `#menu`, `#sucursales`, `#eventos`). En las **páginas internas**, "Quiénes somos" y "Eventos" llevan a sus páginas (`quienes-somos.html`, `eventos.html`); "Nuestro menú" y "Sucursales" siguen yendo a la home. "Contacto" siempre va a `contacto.html`.
 - El footer lleva a las secciones de la home.
 - Anclas disponibles: `index.html#quienes-somos`, `index.html#menu`, `index.html#eventos`, `index.html#sucursales`, `index.html#resenas`, `eventos.html#foodtruck`, `eventos.html#catering`, `eventos.html#barcos`, `eventos.html#sushiman`. Si se borra o renombra un `id`, buscar y corregir los links que apuntan a él.
-- Links externos: `target="_blank" rel="noopener"`.
+- **Todo link externo** (Maps, Instagram, WhatsApp, Fudo...) se abre en otra pestaña: `target="_blank" rel="noopener"`. `mailto:` y `tel:` no llevan `target`.
+- Datos de contacto: mail `sushiandfriendseventos@gmail.com` (se muestra como texto "Escribinos un mail", nunca la dirección), teléfono `011 2327-9937` → `tel:+5491123279937`, WhatsApp → `https://wa.me/5491123279937`.
 
 ## CSS
 
@@ -91,16 +92,23 @@ Abre el sitio en http://localhost:3000 con URLs limpias (`/contacto`, `/solicita
 - Componentes comunes (en `global.css`), usarlos siempre en lugar de crear variantes:
   - Etiqueta: `<span class="lbl">Texto<svg aria-hidden="true"><use href="#astb"/></svg></span>`. Un solo tamaño; el espacio hasta el título es `--lbl-gap`.
   - Encabezado de sección `.shead`: etiqueta, título (`.h`) y `.aside` con el texto. El texto arranca a la altura de las mayúsculas del título y el botón termina en su línea de base. Variante centrada: `.shead.c`.
-  - Botones `.btn` (`.y` `.k` `.r` `.b` `.g` `.o`) con el mismo hover en todo el sitio; lista con asteriscos `.ast-list`; carrusel `[data-car]`; marquesina `.marq`.
+  - Botones `.btn` (`.y` `.k` `.r` `.b` `.g` `.o`) con el mismo hover en todo el sitio; lista con asteriscos `.ast-list`; carrusel `[data-car]`; marquesina `.marq` (gira sola a velocidad fija, sin reacción al mouse).
+  - Navegación de carrusel: solo flechas, sin dots. En el HTML va `<div class="car-nav"></div>` vacío y `js/carrusel.js` agrega las flechas. Sobre fondo claro van solas; sobre fotos se usa `<div class="car-nav sobre-foto"></div>`, que las pone en una píldora oscura para que se lean.
+- Los componentes se comportan **igual en todo el sitio**: un cambio de comportamiento o estilo en un componente (carrusel, marquesina, botones...) se aplica en todas las páginas, no en una sola.
 - Usar las variables de `:root` (`--night`, `--cream`, `--ink`, `--yellow`, `--red`, `--blue`, `--green`, `--muted`, `--line`, `--m`, `--gap`...) en lugar de colores o medidas sueltas.
 - El único `style="..."` permitido en el HTML es el `object-position` de las fotos (para encuadrarlas) y la variable `--c` de los formularios.
-- El diseño es **desktop de ancho fijo 1440 px** (`html,body{width:1440px}`). Todavía no hay versión mobile: no agregar responsive salvo que se pida.
+- **Desktop fluido.** El diseño se armó a 1440 px, pero la página sigue el ancho de la pantalla: tiene que verse bien en monitores de 1280 a 2560 px. Todavía no hay versión mobile: no agregar responsive para celulares salvo que se pida.
+  - Nada de anchos fijos de página (`width:1440px`) ni posiciones calculadas para 1440. Usar grillas con `fr`, `%`, `minmax()` y `clamp()`.
+  - El margen lateral es `--m`: 70 px, y en pantallas muy anchas crece para que el contenido no pase de ~1780 px. Los fondos siempre ocupan todo el ancho.
+  - El logo y el nigiri del hero (`.hero-art`) usan las coordenadas del diseño de 1440 escaladas con `--u` (1 px del diseño, entre 0,85 y 1,25 según el ancho). Para moverlos, cambiar `--x`, `--y` y `--w`.
+  - Dos columnas que pueden apretarse (título grande + texto): darle a la columna de texto un `minmax()` para que no se salga de la pantalla en 1280.
+  - Antes de dar por terminado un cambio de layout, revisarlo al menos en 1280, 1440 y 1920 px de ancho.
 
 ## JavaScript
 
 - Vanilla, en archivos dentro de `js/`, cargados al final del `<body>` con `<script src="...">`. Nada de `<script>` con código dentro del HTML.
 - Mantener el estilo del código existente (funciones envueltas en `(function(){ ... })();`, sin dependencias).
-- Cualquier elemento con `data-modal="pedir"` o `data-modal="menu"` abre el modal de sucursales. `data-producto="..."` lleva a ese producto en Fudo.
+- Cualquier elemento con `data-modal="pedir"` o `data-modal="menu"` abre el modal de sucursales. Cada sucursal tiene su link de Fudo fijo en el HTML del modal (no se guarda ninguna sucursal elegida); `data-modal` solo cambia el título y el texto de los botones ("Pedir acá" / "Ver menú").
 
 ## Bloques repetidos en todas las páginas
 
@@ -115,9 +123,7 @@ Después de cambiarlos, verificar con una búsqueda que todas las páginas queda
 
 ## Pendientes conocidos
 
-- Links de Fudo (pedidos y menú por sucursal): están en `#` dentro de `js/sucursales.js` (`TIENDA` y `PRODUCTOS`).
 - Hay secciones con varias versiones de diseño para elegir (selector "Versión A/B/C", `js/opciones.js`). Cuando se elija, dejar fija la clase elegida y borrar las demás versiones y el script.
-- "Ver todas en Google" (reseñas), WhatsApp y teléfono: sin destino real todavía.
 - Los formularios no envían nada (`onsubmit="return false"`).
 
 ## Trabajo en equipo (git + Vercel)
